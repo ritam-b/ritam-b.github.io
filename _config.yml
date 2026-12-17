@@ -15,10 +15,10 @@ permalink: /blog/:year/:month/:day/:title
 # Content (bio, publications, contact) is style-independent and lives in
 # _data/ and _includes/content/, so switching styles never touches content.
 #   classic   -> the original look (local Fontin fonts, css/classic.css)
-#   treatise  -> the vintage redesign  (EB Garamond / IM Fell, css/treatise.css)
-# Change this one line and rebuild to reskin the entire site.
-# (A future client-side switcher can override it via the data-style attribute.)
-style: classic
+#   treatise  -> the vintage redesign  (Fontin / IM Fell, css/treatise.css)
+# This is the look first-time visitors (and visitors without JS) get; the
+# Look button in the page corner switches it and remembers the choice.
+style: treatise
 
 # Default Open Graph / Twitter preview image for every page (used by jekyll-seo-tag)
 defaults:
