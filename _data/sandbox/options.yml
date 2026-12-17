@@ -1,0 +1,4 @@
+# Sandbox-only switch: while design options are under trial, the sandbox
+# layout loads _includes/sandbox-options.html (stylesheet + picker in the
+# banner). Delete this file, or that include, when no options are on trial.
+enabled: true

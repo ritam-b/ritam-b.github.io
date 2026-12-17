@@ -13,6 +13,7 @@
     --rub:     #9a4325;
     --rule:    #cfc6b0;
     --frame:   #1d2438;
+    --num:     #6b2a14;   /* entry numbers + venue names: deeper rust */
     --tag-bg:  #f1dfd2;
     --tag-ink: #8a3b20;
     --serif:   'Fontin', 'Palatino Linotype', Palatino, Georgia, serif;
@@ -31,6 +32,7 @@
     --rub:     #d9774f;
     --rule:    #363b4d;
     --frame:   #aeb2c2;
+    --num:     #e8956c;
     --tag-bg:  #33282a;
     --tag-ink: #eba07c;
 }
@@ -200,7 +202,7 @@ header nav a:hover { color: var(--rub); }
     width: 34px;
     text-align: right;
     font-family: var(--serif);
-    color: var(--rub);
+    color: var(--num);
     font-size: 14px;
 }
 
@@ -222,12 +224,12 @@ header nav a:hover { color: var(--rub); }
     font-variant: small-caps;
     letter-spacing: 0.07em;
     font-size: 16px;
-    color: var(--rub);
+    color: var(--num);
 }
 
 .more { text-align: center; font-style: italic; font-size: 17px; color: var(--ink2); margin: 18px 0 0; }
 
-/* Link "ribbons": borderless pale tags with swallowtail ends, each set at a
+/* Link "tickets": borderless pale tags with scooped corners, each set at a
    slightly different tilt so a row of them looks hand-placed. */
 .doi-link,
 .eprint-link,
@@ -244,7 +246,15 @@ header nav a:hover { color: var(--rub); }
     background: var(--tag-bg);
     text-decoration: none;
     vertical-align: middle;
-    clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%, 7px 50%);
+    --r: 5px;
+    --corners: radial-gradient(circle at 0 0, #0000 var(--r), #000 calc(var(--r) + 0.5px)),
+               radial-gradient(circle at 100% 0, #0000 var(--r), #000 calc(var(--r) + 0.5px)),
+               radial-gradient(circle at 0 100%, #0000 var(--r), #000 calc(var(--r) + 0.5px)),
+               radial-gradient(circle at 100% 100%, #0000 var(--r), #000 calc(var(--r) + 0.5px));
+    -webkit-mask: var(--corners);
+    -webkit-mask-composite: source-in;
+    mask: var(--corners);
+    mask-composite: intersect;
     transform: rotate(-2deg);
 }
 

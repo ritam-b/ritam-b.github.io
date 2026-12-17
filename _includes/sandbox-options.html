@@ -1,0 +1,35 @@
+{% comment %}
+  Sandbox-only: picker for the ornate link-tag options in
+  css/sandbox/ticket-options.css. Included by _layouts/sandbox.html on
+  lines tagged sandbox-only, so `scripts/sandbox.sh promote` drops it.
+  part="head": stylesheet + pre-paint restore.  Otherwise: the control.
+{% endcomment %}{% if include.part == "head" %}
+<link rel="stylesheet" type="text/css" href="/css/sandbox/ticket-options.css">
+<script>
+	(function () {
+		var b = new URLSearchParams(location.search).get('btn') || localStorage.getItem('sandbox-btn');
+		if (b && b !== 'ticket') document.documentElement.setAttribute('data-btn', b);
+	})();
+</script>
+{% else %}
+<label class="sandbox-opt">Link tags:
+	<select id="sandbox-btn-select">
+		<option value="ticket">a · plain ticket</option>
+		<option value="perforated">b · perforated</option>
+		<option value="engraved">c · engraved</option>
+		<option value="stamp">d · stamp</option>
+	</select>
+</label>
+<style>.sandbox-opt { margin-left: 14px; } .sandbox-opt select { font: inherit; padding: 0 4px; }</style>
+<script>
+	(function () {
+		var root = document.documentElement, sel = document.getElementById('sandbox-btn-select');
+		sel.value = root.getAttribute('data-btn') || 'ticket';
+		sel.addEventListener('change', function () {
+			if (sel.value === 'ticket') root.removeAttribute('data-btn');
+			else root.setAttribute('data-btn', sel.value);
+			localStorage.setItem('sandbox-btn', sel.value);
+		});
+	})();
+</script>
+{% endif %}

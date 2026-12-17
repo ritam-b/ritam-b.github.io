@@ -67,11 +67,12 @@
 
 	<meta name="google-site-verification" content="0fztkvlNfAiD5jqlEyucza5vrVMAk3sTSEPB_tbcl2A">
 
+	{% if site.data.sandbox.options %}{% include sandbox-options.html part="head" %}{% endif %} <!-- sandbox-only -->
 	{% seo %}
 </head>
 
 <body>
-	<div class="sandbox-banner">Sandbox preview &middot; not the live site &middot; <a href="{{ page.live_url | default: '/' }}">view live page</a></div> <!-- sandbox-only -->
+	<div class="sandbox-banner">Sandbox preview &middot; not the live site &middot; <a href="{{ page.live_url | default: '/' }}">view live page</a>{% if site.data.sandbox.options %}{% include sandbox-options.html %}{% endif %}</div> <!-- sandbox-only -->
 	<style>.sandbox-banner { position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; padding: 6px 12px; text-align: center; font: 13px/1.4 system-ui, sans-serif; background: #b3261e; color: #fff; } .sandbox-banner a { color: #fff; text-decoration: underline; } body { padding-bottom: 32px; }</style> <!-- sandbox-only -->
 	{% comment %} Shared look/mode controls: one copy, fixed top-left, wired up
 	by the script at the end of body. Each button's appearance still comes

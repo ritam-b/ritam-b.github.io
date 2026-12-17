@@ -1,0 +1,46 @@
+/* ============================================================
+   Sandbox-only: more ornate ticket designs for the link tags, layered
+   on css/sandbox/treatise.css (whose default is the plain ticket).
+   Chosen via data-btn on <html> (see _includes/sandbox-options.html).
+   The one picked gets folded into treatise.css; this file then goes.
+   ============================================================ */
+
+:root { --tag-line: rgba(138, 59, 32, 0.5); }
+:root[data-theme="dark"] { --tag-line: rgba(235, 160, 124, 0.5); }
+
+:root[data-style="treatise"][data-btn] :is(.doi-link, .eprint-link, .arxiv-link) {
+    padding: 4px 14px 5px;
+}
+
+/* b) Perforated: a dashed tear-line just inside the top and bottom edges. */
+:root[data-style="treatise"][data-btn="perforated"] :is(.doi-link, .eprint-link, .arxiv-link) {
+    background:
+        repeating-linear-gradient(90deg, var(--tag-line) 0 3px, #0000 3px 6px) 7px 2px / calc(100% - 14px) 1px no-repeat,
+        repeating-linear-gradient(90deg, var(--tag-line) 0 3px, #0000 3px 6px) 7px calc(100% - 2px) / calc(100% - 14px) 1px no-repeat,
+        var(--tag-bg);
+}
+
+/* c) Engraved: double rules top and bottom, and a lozenge at each end. */
+:root[data-style="treatise"][data-btn="engraved"] :is(.doi-link, .eprint-link, .arxiv-link) {
+    padding: 5px 12px 6px;
+    background:
+        linear-gradient(var(--tag-line) 0 0) 7px 2px / calc(100% - 14px) 1px no-repeat,
+        linear-gradient(var(--tag-line) 0 0) 7px 4px / calc(100% - 14px) 1px no-repeat,
+        linear-gradient(var(--tag-line) 0 0) 7px calc(100% - 4px) / calc(100% - 14px) 1px no-repeat,
+        linear-gradient(var(--tag-line) 0 0) 7px calc(100% - 2px) / calc(100% - 14px) 1px no-repeat,
+        var(--tag-bg);
+}
+:root[data-style="treatise"][data-btn="engraved"] :is(.doi-link, .eprint-link, .arxiv-link)::before { content: "\25C6\2002"; font-size: 7px; vertical-align: 2px; opacity: 0.7; }
+:root[data-style="treatise"][data-btn="engraved"] :is(.doi-link, .eprint-link, .arxiv-link)::after  { content: "\2002\25C6"; font-size: 7px; vertical-align: 2px; opacity: 0.7; }
+
+/* d) Stamp: postage-stamp scalloped edge all the way round. */
+:root[data-style="treatise"][data-btn="stamp"] :is(.doi-link, .eprint-link, .arxiv-link) {
+    --h: 2px;
+    padding: 5px 14px 6px;
+    --stamp: radial-gradient(var(--h) at var(--h) var(--h), #0000 97%, #000) calc(-1 * var(--h)) calc(-1 * var(--h)) / calc(3 * var(--h)) calc(3 * var(--h)) round,
+             linear-gradient(#000 0 0) center / calc(100% - 4 * var(--h)) calc(100% - 4 * var(--h)) no-repeat;
+    -webkit-mask: var(--stamp);
+    -webkit-mask-composite: source-over;
+    mask: var(--stamp);
+    mask-composite: add;
+}
