@@ -1,0 +1,185 @@
+body {
+    margin: 60px auto;
+    width: 70%;
+    background: #fff;
+    color: #333;
+}
+
+img {
+    max-width: 100%;
+}
+
+.profile-photo {
+    width: 40%;
+    max-width: 342px;
+    height: auto;
+    float: right;
+    padding-left: 30px;
+    margin-bottom: 8px;
+}
+
+nav ul,
+footer ul {
+    font-family: 'Fontin', 'Arial', 'Sans-Serif';
+    padding: 0px;
+    list-style: none;
+    font-weight: bold;
+}
+
+nav ul li,
+footer ul li {
+    display: inline;
+    margin-right: 20px;
+}
+
+a {
+    text-decoration: none;
+    color: #b3549b;
+}
+
+nav a {
+    color: #9f802a;
+}
+
+footer a {
+    color: #736335;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.doi-link,
+.eprint-link,
+.arxiv-link {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 1px 8px;
+    font-size: 0.65em;
+    font-weight: bold;
+    font-family: 'Fontin', 'Arial', 'Sans-Serif';
+    color: #b3549b;
+    border: 1px solid #b3549b;
+    border-radius: 3px;
+    text-decoration: none;
+    vertical-align: middle;
+}
+
+.doi-link:hover,
+.eprint-link:hover,
+.arxiv-link:hover {
+    background: #b3549b;
+    color: #fff;
+    text-decoration: none;
+}
+
+h1 {
+    font-size: 2.5em;
+    font-family: 'Fontin', 'Arial', 'Sans-Serif';
+    font-variant: small-caps;
+}
+
+h2 {
+    font-size: 1.7em;
+    font-family: 'Fontin', 'Arial', 'Sans-Serif';
+    font-variant: small-caps;
+}
+
+p {
+    font-size: 1.3em;
+    font-family: 'Fontin', 'Arial', 'Sans-Serif';
+    font-variant: normal;
+    line-height: 1.3em;
+    color: #333;
+    text-justify: auto;
+}
+
+ul {
+    list-style-type: circle;
+    font-size: 1.3em;
+    line-height: 1.3em;
+    color: #333;
+}
+
+footer {
+    border-top: 1px solid #d5d5d5;
+    font-size: .8em;
+}
+
+.toggle-row {
+    display: flex;
+    gap: 10px;
+}
+
+.style-switch-btn,
+.theme-toggle {
+    display: block;
+    padding: 3px 13px;
+    font-family: 'Fontin', 'Arial', 'Sans-Serif';
+    font-weight: bold;
+    font-size: 13px;
+    color: #b3549b;
+    background: #fff;
+    border: 1px solid #b3549b;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.style-switch-btn:hover,
+.theme-toggle:hover { background: #b3549b; color: #fff; }
+
+ul.posts {
+    margin: 20px auto 40px;
+    font-size: 1.5em;
+}
+
+ul.posts li {
+    list-style: none;
+}
+
+@media (max-width: 680px) {
+    body {
+        width: 86%;
+        margin: 32px auto;
+    }
+
+    .profile-photo {
+        float: none;
+        display: block;
+        width: 60%;
+        max-width: 220px;
+        margin: 0 auto 20px;
+        padding-left: 0;
+    }
+}
+
+/* ---- Night mode ---- */
+/* Opt-in via the day/night toggle (sets data-theme="dark" on <html>,
+   persisted in localStorage) — same mechanism the "treatise" style uses. */
+:root[data-theme="dark"] body { background: #1c1a17; color: #ccc; }
+
+:root[data-theme="dark"] a { color: #dd8fc7; }
+:root[data-theme="dark"] nav a { color: #d4b04e; }
+:root[data-theme="dark"] footer a { color: #a89b78; }
+:root[data-theme="dark"] footer { border-top-color: #444; }
+:root[data-theme="dark"] p,
+:root[data-theme="dark"] ul { color: #ccc; }
+
+:root[data-theme="dark"] .doi-link,
+:root[data-theme="dark"] .eprint-link,
+:root[data-theme="dark"] .arxiv-link,
+:root[data-theme="dark"] .style-switch-btn,
+:root[data-theme="dark"] .theme-toggle {
+    color: #dd8fc7;
+    background: #1c1a17;
+    border-color: #dd8fc7;
+}
+
+:root[data-theme="dark"] .doi-link:hover,
+:root[data-theme="dark"] .eprint-link:hover,
+:root[data-theme="dark"] .arxiv-link:hover,
+:root[data-theme="dark"] .style-switch-btn:hover,
+:root[data-theme="dark"] .theme-toggle:hover {
+    background: #dd8fc7;
+    color: #1c1a17;
+}
