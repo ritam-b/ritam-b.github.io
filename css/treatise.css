@@ -1,19 +1,22 @@
 /* ============================================================
-   Ritam Bhaumik — "Treatise" design (sandbox)
-   Old-style academic look: aged paper, sepia ink, rubricated red.
-   Body: EB Garamond.  Display/small-caps: IM Fell English (SC).
+   Ritam Bhaumik — "Treatise" design, v2 (December 2026; v1 is in _archive/treatise-v1)
+   Old-style academic look: ivory paper, navy ink, rust accents.
+   Body: Fontin (shared with "classic").  Display/small-caps: IM Fell English (SC).
    ============================================================ */
 
 :root {
-    --paper:   #f2e8d2;
-    --paper2:  #ede1c6;
-    --ink:     #33281b;
-    --ink2:    #6f5e45;
-    --faint:   #8a795d;
-    --rub:     #9a3b25;
-    --rule:    #c7b489;
-    --frame:   #33281b;
-    --serif:   'EB Garamond', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+    --paper:   #f8f3e6;
+    --paper2:  #f0e9d7;
+    --ink:     #1d2438;
+    --ink2:    #4a5068;
+    --faint:   #858aa0;
+    --rub:     #9a4325;
+    --rule:    #cfc6b0;
+    --frame:   #1d2438;
+    --num:     #6b2a14;   /* entry numbers + venue names: deeper rust */
+    --tag-bg:  #f1dfd2;
+    --tag-ink: #8a3b20;
+    --serif:   'Fontin', 'Palatino Linotype', Palatino, Georgia, serif;
     --display: 'IM Fell English SC', 'EB Garamond', Palatino, Georgia, serif;
     --fell:    'IM Fell English', 'EB Garamond', Palatino, Georgia, serif;
 }
@@ -21,14 +24,17 @@
 /* Day is the default look; night is opt-in via the footer toggle (sets
    data-theme="dark" on <html>, persisted in localStorage). */
 :root[data-theme="dark"] {
-    --paper:  #181310;
-    --paper2: #201811;
-    --ink:    #e8dcc2;
-    --ink2:   #b6a684;
-    --faint:  #8f8168;
-    --rub:    #d0623f;
-    --rule:   #4a3f2e;
-    --frame:  #b6a684;
+    --paper:   #12151f;
+    --paper2:  #191d2a;
+    --ink:     #e6e1d3;
+    --ink2:    #aeb2c2;
+    --faint:   #7d8296;
+    --rub:     #d9774f;
+    --rule:    #363b4d;
+    --frame:   #aeb2c2;
+    --num:     #e8956c;
+    --tag-bg:  #33282a;
+    --tag-ink: #eba07c;
 }
 
 * { box-sizing: border-box; }
@@ -36,12 +42,12 @@
 body {
     margin: 0;
     background-color: var(--paper);
-    background-image: radial-gradient(rgba(120, 90, 40, 0.05) 1px, transparent 1px);
-    background-size: 4px 4px;
+    /* faint ruled ground, like engraved writing paper */
+    background-image: repeating-linear-gradient(0deg, rgba(29, 36, 56, 0.025) 0 1px, transparent 1px 5px);
     color: var(--ink);
     font-family: var(--serif);
-    font-size: 20px;
-    line-height: 1.62;
+    font-size: 19px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
 }
@@ -118,7 +124,7 @@ header nav a:hover { color: var(--rub); }
 }
 
 /* ---- Author plate ---- */
-.plate { float: right; width: 168px; margin: 6px 0 16px 28px; text-align: center; }
+.plate { float: right; width: 230px; margin: 6px 0 16px 30px; text-align: center; }
 
 .plate .frame {
     height: 197px;
@@ -140,17 +146,9 @@ header nav a:hover { color: var(--rub); }
 
 :root[data-theme="dark"] .plate img.portrait { filter: grayscale(0.3) sepia(0.4) brightness(0.82) contrast(1.02); }
 
-.plate figcaption {
-    font-family: var(--display);
-    font-variant: small-caps;
-    letter-spacing: 0.1em;
-    font-size: 13px;
-    color: var(--faint);
-    margin-top: 13px;
-}
 
 /* ---- Prose ---- */
-.blurb p { font-size: 20px; text-align: justify; hyphens: auto; margin: 0 0 17px; }
+.blurb p { font-size: 19px; text-align: justify; hyphens: auto; margin: 0 0 17px; }
 
 .intro > p:first-of-type::first-letter {
     float: left;
@@ -178,67 +176,84 @@ header nav a:hover { color: var(--rub); }
 }
 
 /* ---- Index of works ---- */
+/* Plain entries (no panels) with a hanging "№ n" in the margin. */
 .works p {
     position: relative;
-    border: 1px solid var(--rule);
-    background: var(--paper2);
-    padding: 13px 18px 14px 44px;
-    margin: 0 0 11px;
-    font-size: 16px;
+    padding: 0 0 0 46px;
+    margin: 0 0 22px;
+    font-size: 17px;
     text-align: left;
-    line-height: 1.42;
+    line-height: 1.45;
     color: var(--ink2);
 }
 
 .works p::before {
     position: absolute;
-    left: 15px;
-    top: 13px;
+    left: 0;
+    top: 4px;
+    width: 34px;
+    text-align: right;
     font-family: var(--serif);
-    color: var(--rub);
-    font-size: 15px;
+    color: var(--num);
+    font-size: 14px;
 }
 
-.works p[data-index]::before { content: attr(data-index) "."; }
+.works p[data-index]::before { content: "\2116\00a0" attr(data-index); }
 
 .works p:not([data-index])::before { content: "\2022"; }
 
 .works p em {
     font-style: italic;
-    font-size: 18px;
+    font-size: 21px;
+    line-height: 1.3;
     color: var(--ink);
 }
 
 .works p strong {
-    display: inline-block;
-    margin-top: 3px;
+    display: inline;   /* inline, so a wrapped venue keeps its full stop */
     font-weight: 400;
     font-family: var(--display);
     font-variant: small-caps;
     letter-spacing: 0.07em;
-    font-size: 14px;
-    color: var(--rub);
+    font-size: 16px;
+    color: var(--num);
 }
 
 .more { text-align: center; font-style: italic; font-size: 17px; color: var(--ink2); margin: 18px 0 0; }
 
+/* Link "stamps": borderless pale tags with a postage-stamp scalloped edge,
+   each set at a slightly different tilt so a row looks hand-placed. The
+   mask punches a grid of small holes and then refills everything but the
+   outer ring, leaving holes only around the edge. */
 .doi-link,
-.eprint-link {
+.eprint-link,
+.arxiv-link {
     display: inline-block;
-    margin-left: 6px;
-    padding: 1px 7px;
+    margin-left: 8px;
+    padding: 5px 14px 6px;
     font-family: var(--display);
     font-variant: small-caps;
-    letter-spacing: 0.06em;
-    font-size: 11px;
-    color: var(--rub);
-    border: 1px solid var(--rub);
+    letter-spacing: 0.12em;
+    font-size: 12px;
+    line-height: 1.2;
+    color: var(--tag-ink);
+    background: var(--tag-bg);
     text-decoration: none;
     vertical-align: middle;
+    --h: 2px;
+    --stamp: radial-gradient(var(--h) at var(--h) var(--h), #0000 97%, #000) calc(-1 * var(--h)) calc(-1 * var(--h)) / calc(3 * var(--h)) calc(3 * var(--h)) round,
+             linear-gradient(#000 0 0) center / calc(100% - 4 * var(--h)) calc(100% - 4 * var(--h)) no-repeat;
+    -webkit-mask: var(--stamp);
+    mask: var(--stamp);
+    transform: rotate(-2deg);
 }
 
+.eprint-link { transform: rotate(1.5deg); }
+.arxiv-link  { transform: rotate(-1deg); }
+
 .doi-link:hover,
-.eprint-link:hover { background: var(--rub); color: var(--paper); }
+.eprint-link:hover,
+.arxiv-link:hover { background: var(--rub); color: var(--paper); }
 
 /* ---- Contact ---- */
 .contact-line { margin: 0 0 14px; font-size: 19px; }
@@ -281,27 +296,37 @@ footer a:hover { color: var(--rub); }
     gap: 10px;
 }
 
+/* Day/night + look switches: the same stamp-edged tags as the links. */
 .theme-toggle {
+    --h: 2px;
+    --stamp: radial-gradient(var(--h) at var(--h) var(--h), #0000 97%, #000) calc(-1 * var(--h)) calc(-1 * var(--h)) / calc(3 * var(--h)) calc(3 * var(--h)) round,
+             linear-gradient(#000 0 0) center / calc(100% - 4 * var(--h)) calc(100% - 4 * var(--h)) no-repeat;
     display: block;
-    padding: 3px 13px;
+    padding: 6px 15px 7px;
     font-family: var(--display);
     font-variant: small-caps;
     letter-spacing: 0.1em;
     font-size: 13px;
-    color: var(--ink2);
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    border-radius: 3px;
+    line-height: 1.2;
+    color: var(--tag-ink);
+    background: var(--tag-bg);
+    border: 0;
     cursor: pointer;
+    -webkit-mask: var(--stamp);
+    mask: var(--stamp);
+    transform: rotate(-1.5deg);
 }
 
-.theme-toggle:hover { color: var(--rub); border-color: var(--rub); }
+.theme-toggle + .theme-toggle { transform: rotate(1deg); }
+
+.theme-toggle:hover { background: var(--rub); color: var(--paper); }
 
 /* ---- Small screens ---- */
 @media (max-width: 560px) {
     body { font-size: 18px; }
+    .works p em { font-size: 19px; }
     .masthead h1 { font-size: 36px; }
-    .plate { float: none; display: block; margin: 0 auto 20px; }
+    .plate { float: none; display: block; width: 240px; margin: 0 auto 20px; }
     .blurb p { font-size: 18px; }
     header nav a { margin: 0 9px; letter-spacing: 0.1em; }
 }

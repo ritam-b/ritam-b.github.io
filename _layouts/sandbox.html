@@ -79,7 +79,7 @@
 	.style-switch-btn are styled in both classic.css and treatise.css). {% endcomment %}
 	<div class="toggle-row toggle-row--fixed">
 		<button type="button" class="theme-toggle" id="daynight-toggle" aria-label="Switch between day and night mode">Night</button>
-		<button type="button" class="theme-toggle style-switch-btn" id="style-switch-btn" aria-label="Switch site look">New look</button>
+		<button type="button" class="theme-toggle style-switch-btn" id="style-switch-btn" aria-label="Switch site look">{% if site.style == "classic" %}New look{% else %}Classic look{% endif %}</button>
 	</div>
 	<header>
 		{% include sandbox/nav.html %}
