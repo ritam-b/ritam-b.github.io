@@ -14,9 +14,22 @@
 #                          support it render a small link to
 #                          https://eprint.iacr.org/<eprint>. Not every paper
 #                          has one — omit when no eprint posting exists.
+#   arxiv      (optional)  arXiv id (e.g. "2512.01234"); linked via
+#                          https://arxiv.org/abs/<arxiv>.
 # Order top-to-bottom is the order shown (newest first). The home page shows
 # the first few as an excerpt; the research page shows them all.
 # ---------------------------------------------------------------------------
+
+- title: "Symmetry Meets Security: Tweakable Involution Ciphers"
+  venue: "AsiaCCS '27"
+  coauthors: "Bishwajit Chakraborty, Wonseok Choi, Avijit Dutta, Jérôme Govinden and Yaobin Shen"
+  to_appear: true
+
+- title: "BBB Secure Large-Tweak TBC from Ideal Block Ciphers"
+  venue: "Designs, Codes and Cryptography 95(1)"
+  coauthors: "Arghya Bhattacharjee, Nilanjan Datta, Avijit Dutta, Shibam Ghosh and Sougata Mandal"
+  doi: "10.1007/s10623-026-01978-9"
+  eprint: "2024/2049"
 
 - title: "The Key Control Security of KDF Combiners"
   venue: "SCN '26"

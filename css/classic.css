@@ -50,7 +50,8 @@ a:hover {
 }
 
 .doi-link,
-.eprint-link {
+.eprint-link,
+.arxiv-link {
     display: inline-block;
     margin-left: 8px;
     padding: 1px 8px;
@@ -65,7 +66,8 @@ a:hover {
 }
 
 .doi-link:hover,
-.eprint-link:hover {
+.eprint-link:hover,
+.arxiv-link:hover {
     background: #b3549b;
     color: #fff;
     text-decoration: none;
@@ -165,6 +167,7 @@ ul.posts li {
 
 :root[data-theme="dark"] .doi-link,
 :root[data-theme="dark"] .eprint-link,
+:root[data-theme="dark"] .arxiv-link,
 :root[data-theme="dark"] .style-switch-btn,
 :root[data-theme="dark"] .theme-toggle {
     color: #dd8fc7;
@@ -174,6 +177,7 @@ ul.posts li {
 
 :root[data-theme="dark"] .doi-link:hover,
 :root[data-theme="dark"] .eprint-link:hover,
+:root[data-theme="dark"] .arxiv-link:hover,
 :root[data-theme="dark"] .style-switch-btn:hover,
 :root[data-theme="dark"] .theme-toggle:hover {
     background: #dd8fc7;
