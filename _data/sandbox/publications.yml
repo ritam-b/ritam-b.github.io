@@ -18,6 +18,11 @@
 # the first few as an excerpt; the research page shows them all.
 # ---------------------------------------------------------------------------
 
+- title: "Symmetry Meets Security: Tweakable Involution Ciphers"
+  venue: "AsiaCCS '27"
+  coauthors: "Bishwajit Chakraborty, Wonseok Choi, Avijit Dutta, Jérôme Govinden and Yaobin Shen"
+  to_appear: true
+
 - title: "The Key Control Security of KDF Combiners"
   venue: "SCN '26"
   to_appear: true
