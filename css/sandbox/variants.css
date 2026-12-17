@@ -1,0 +1,196 @@
+/* ============================================================
+   Sandbox-only: alternative looks for the "treatise" style.
+   Each variant is switched on by data-variant on <html> (see
+   _includes/sandbox-variants.html) and layered on top of
+   css/sandbox/treatise.css. Once one is chosen, it gets folded into
+   treatise.css and this file goes away.
+   ============================================================ */
+
+/* ---------- Shared by every variant -------------------------------- */
+
+:root[data-style="treatise"][data-variant] {
+    --serif: 'Fontin', 'Palatino Linotype', Palatino, Georgia, serif;
+}
+
+:root[data-style="treatise"][data-variant] body { font-size: 19px; line-height: 1.6; }
+:root[data-style="treatise"][data-variant] .blurb p { font-size: 19px; }
+
+/* Works: no boxed panels; plain entries with a hanging numeral. */
+:root[data-style="treatise"][data-variant] .works p {
+    border: 0;
+    background: none;
+    padding: 0 0 0 46px;
+    margin: 0 0 22px;
+    font-size: 17px;
+    line-height: 1.45;
+}
+
+:root[data-style="treatise"][data-variant] .works p::before { left: 0; top: 3px; width: 34px; text-align: right; font-size: 16px; }
+
+:root[data-style="treatise"][data-variant] .works p em { font-size: 21px; line-height: 1.3; }
+
+:root[data-style="treatise"][data-variant] .works p strong { font-size: 16px; margin-top: 4px; }
+
+/* Buttons: reset the boxed look; each variant restyles them. */
+:root[data-style="treatise"][data-variant] .doi-link,
+:root[data-style="treatise"][data-variant] .eprint-link,
+:root[data-style="treatise"][data-variant] .arxiv-link {
+    border: 0;
+    padding: 0;
+    margin-left: 10px;
+    font-size: 14px;
+    background: none;
+}
+
+:root[data-style="treatise"][data-variant] .theme-toggle { font-family: var(--display); }
+
+/* ---------- 1. Ledger: cream, oxblood, bracketed links -------------- */
+
+:root[data-style="treatise"][data-variant="ledger"] {
+    --paper: #f6eedb; --paper2: #efe4ca;
+    --ink: #2a211a; --ink2: #5e4d3b; --faint: #8b7a63;
+    --rub: #7b1e1e; --rule: #cdb994; --frame: #2a211a;
+}
+:root[data-style="treatise"][data-variant="ledger"][data-theme="dark"] {
+    --paper: #1b1512; --paper2: #241c17;
+    --ink: #eadfc8; --ink2: #bfae8f; --faint: #8f8068;
+    --rub: #c9584f; --rule: #4d4032; --frame: #bfae8f;
+}
+:root[data-style="treatise"][data-variant="ledger"] body { background-image: none; }
+
+:root[data-style="treatise"][data-variant="ledger"] .works p {
+    padding-bottom: 18px;
+    border-bottom: 1px dotted var(--rule);
+}
+
+:root[data-style="treatise"][data-variant="ledger"] .doi-link::before,
+:root[data-style="treatise"][data-variant="ledger"] .eprint-link::before,
+:root[data-style="treatise"][data-variant="ledger"] .arxiv-link::before { content: "["; color: var(--faint); }
+:root[data-style="treatise"][data-variant="ledger"] .doi-link::after,
+:root[data-style="treatise"][data-variant="ledger"] .eprint-link::after,
+:root[data-style="treatise"][data-variant="ledger"] .arxiv-link::after { content: "]"; color: var(--faint); }
+
+:root[data-style="treatise"][data-variant="ledger"] .doi-link:hover,
+:root[data-style="treatise"][data-variant="ledger"] .eprint-link:hover,
+:root[data-style="treatise"][data-variant="ledger"] .arxiv-link:hover {
+    background: none; color: var(--rub); text-decoration: underline;
+}
+
+/* ---------- 2. Bookplate: parchment, bottle green, gilt ------------- */
+
+:root[data-style="treatise"][data-variant="bookplate"] {
+    --paper: #efe7d2; --paper2: #e7dcc1;
+    --ink: #1f2a22; --ink2: #4f5a4c; --faint: #7f8672;
+    --rub: #2f5641; --gilt: #9b7a3a; --rule: #c9b98f; --frame: #1f2a22;
+}
+:root[data-style="treatise"][data-variant="bookplate"][data-theme="dark"] {
+    --paper: #141a16; --paper2: #1b231e;
+    --ink: #e4dcc6; --ink2: #b4b29a; --faint: #858a76;
+    --rub: #8fbf9c; --gilt: #c9a45c; --rule: #3c463d; --frame: #b4b29a;
+}
+:root[data-style="treatise"][data-variant="bookplate"] body { background-image: none; }
+
+:root[data-style="treatise"][data-variant="bookplate"] .works p::before,
+:root[data-style="treatise"][data-variant="bookplate"] .drule { color: var(--gilt); border-color: var(--gilt); }
+:root[data-style="treatise"][data-variant="bookplate"] .masthead .orn,
+:root[data-style="treatise"][data-variant="bookplate"] footer .footer-orn { color: var(--gilt); }
+
+:root[data-style="treatise"][data-variant="bookplate"] .works p:not(:last-child)::after {
+    content: "\2766";
+    display: block;
+    margin: 14px 0 -6px -46px;
+    text-align: center;
+    font-size: 15px;
+    color: var(--gilt);
+}
+
+:root[data-style="treatise"][data-variant="bookplate"] .doi-link,
+:root[data-style="treatise"][data-variant="bookplate"] .eprint-link,
+:root[data-style="treatise"][data-variant="bookplate"] .arxiv-link {
+    padding: 0 8px 1px;
+    font-size: 13px;
+    color: var(--rub);
+    border: 3px double var(--gilt);
+    border-radius: 2px;
+}
+:root[data-style="treatise"][data-variant="bookplate"] .doi-link:hover,
+:root[data-style="treatise"][data-variant="bookplate"] .eprint-link:hover,
+:root[data-style="treatise"][data-variant="bookplate"] .arxiv-link:hover { background: var(--rub); color: var(--paper); border-color: var(--rub); }
+
+/* ---------- 3. Copperplate: ivory, navy ink, rust stamps ------------ */
+
+:root[data-style="treatise"][data-variant="copperplate"] {
+    --paper: #f8f3e6; --paper2: #f0e9d7;
+    --ink: #1d2438; --ink2: #4a5068; --faint: #858aa0;
+    --rub: #9a4325; --rule: #cfc6b0; --frame: #1d2438;
+}
+:root[data-style="treatise"][data-variant="copperplate"][data-theme="dark"] {
+    --paper: #12151f; --paper2: #191d2a;
+    --ink: #e6e1d3; --ink2: #aeb2c2; --faint: #7d8296;
+    --rub: #d9774f; --rule: #363b4d; --frame: #aeb2c2;
+}
+:root[data-style="treatise"][data-variant="copperplate"] body {
+    background-image: repeating-linear-gradient(0deg, rgba(29, 36, 56, 0.025) 0 1px, transparent 1px 5px);
+    background-size: auto;
+}
+
+:root[data-style="treatise"][data-variant="copperplate"] .works p::before { font-style: italic; }
+
+:root[data-style="treatise"][data-variant="copperplate"] .doi-link,
+:root[data-style="treatise"][data-variant="copperplate"] .eprint-link,
+:root[data-style="treatise"][data-variant="copperplate"] .arxiv-link {
+    padding: 0 7px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--rub);
+    border: 1.5px solid var(--rub);
+    border-radius: 4px;
+    opacity: 0.85;
+    transform: rotate(-2deg);
+}
+:root[data-style="treatise"][data-variant="copperplate"] .eprint-link { transform: rotate(1.5deg); }
+:root[data-style="treatise"][data-variant="copperplate"] .doi-link:hover,
+:root[data-style="treatise"][data-variant="copperplate"] .eprint-link:hover,
+:root[data-style="treatise"][data-variant="copperplate"] .arxiv-link:hover { opacity: 1; background: none; color: var(--ink); border-color: var(--ink); }
+
+/* ---------- 4. Almanac: tea-stained, sepia, faded teal, manicules --- */
+
+:root[data-style="treatise"][data-variant="almanac"] {
+    --paper: #ece0c4; --paper2: #e4d5b4;
+    --ink: #3b2a1c; --ink2: #6b5640; --faint: #94806a;
+    --rub: #2f5f5a; --num: #8e3b20; --rule: #bfa77a; --frame: #3b2a1c;
+}
+:root[data-style="treatise"][data-variant="almanac"][data-theme="dark"] {
+    --paper: #1a1611; --paper2: #221c15;
+    --ink: #e9dcc0; --ink2: #b9a585; --faint: #8e7e66;
+    --rub: #79b3aa; --num: #d07a52; --rule: #4a3f2e; --frame: #b9a585;
+}
+:root[data-style="treatise"][data-variant="almanac"] body {
+    background-image: radial-gradient(ellipse at center, transparent 55%, rgba(110, 75, 30, 0.16) 100%);
+    background-size: auto;
+    background-attachment: fixed;
+}
+:root[data-style="treatise"][data-variant="almanac"][data-theme="dark"] body {
+    background-image: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+:root[data-style="treatise"][data-variant="almanac"] .works p::before { color: var(--num); }
+:root[data-style="treatise"][data-variant="almanac"] .works p[data-index]::before { content: "\2116\00a0" attr(data-index); font-size: 14px; }
+:root[data-style="treatise"][data-variant="almanac"] .works p strong { color: var(--num); }
+
+:root[data-style="treatise"][data-variant="almanac"] .doi-link,
+:root[data-style="treatise"][data-variant="almanac"] .eprint-link,
+:root[data-style="treatise"][data-variant="almanac"] .arxiv-link {
+    font-family: var(--fell);
+    font-variant: normal;
+    font-style: italic;
+    letter-spacing: 0;
+    font-size: 16px;
+    color: var(--rub);
+}
+:root[data-style="treatise"][data-variant="almanac"] .doi-link::before,
+:root[data-style="treatise"][data-variant="almanac"] .eprint-link::before,
+:root[data-style="treatise"][data-variant="almanac"] .arxiv-link::before { content: "\261E\00a0"; font-style: normal; }
+:root[data-style="treatise"][data-variant="almanac"] .doi-link:hover,
+:root[data-style="treatise"][data-variant="almanac"] .eprint-link:hover,
+:root[data-style="treatise"][data-variant="almanac"] .arxiv-link:hover { background: none; color: var(--num); text-decoration: underline; }

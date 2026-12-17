@@ -78,9 +78,14 @@ sandbox_layout() {
 			print "\t<meta name=\"robots\" content=\"noindex, nofollow\"> <!-- sandbox-only -->"
 			next
 		}
+		/\{% seo %\}/ {
+			print "\t{% include sandbox-variants.html part=\"head\" %} <!-- sandbox-only -->"
+			print
+			next
+		}
 		/^<body>/ {
 			print
-			print "\t<div class=\"sandbox-banner\">Sandbox preview &middot; not the live site &middot; <a href=\"{{ page.live_url | default: \x27/\x27 }}\">view live page</a></div> <!-- sandbox-only -->"
+			print "\t<div class=\"sandbox-banner\">Sandbox preview &middot; not the live site &middot; <a href=\"{{ page.live_url | default: \x27/\x27 }}\">view live page</a>{% include sandbox-variants.html part=\"picker\" %}</div> <!-- sandbox-only -->"
 			print "\t<style>.sandbox-banner { position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; padding: 6px 12px; text-align: center; font: 13px/1.4 system-ui, sans-serif; background: #b3261e; color: #fff; } .sandbox-banner a { color: #fff; text-decoration: underline; } body { padding-bottom: 32px; }</style> <!-- sandbox-only -->"
 			next
 		}
