@@ -223,7 +223,8 @@ header nav a:hover { color: var(--rub); }
 .more { text-align: center; font-style: italic; font-size: 17px; color: var(--ink2); margin: 18px 0 0; }
 
 .doi-link,
-.eprint-link {
+.eprint-link,
+.arxiv-link {
     display: inline-block;
     margin-left: 6px;
     padding: 1px 7px;
@@ -238,7 +239,8 @@ header nav a:hover { color: var(--rub); }
 }
 
 .doi-link:hover,
-.eprint-link:hover { background: var(--rub); color: var(--paper); }
+.eprint-link:hover,
+.arxiv-link:hover { background: var(--rub); color: var(--paper); }
 
 /* ---- Contact ---- */
 .contact-line { margin: 0 0 14px; font-size: 19px; }

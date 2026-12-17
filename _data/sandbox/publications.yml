@@ -14,6 +14,8 @@
 #                          support it render a small link to
 #                          https://eprint.iacr.org/<eprint>. Not every paper
 #                          has one — omit when no eprint posting exists.
+#   arxiv      (optional)  arXiv id (e.g. "2512.01234"); linked via
+#                          https://arxiv.org/abs/<arxiv>.
 # Order top-to-bottom is the order shown (newest first). The home page shows
 # the first few as an excerpt; the research page shows them all.
 # ---------------------------------------------------------------------------
