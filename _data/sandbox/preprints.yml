@@ -4,12 +4,23 @@
 #
 # Per entry:
 #   title      (required)
-#   coauthors  (required)
+#   coauthors  (optional)  Omit for solo-authored works.
 #   doi        (optional)  Bare DOI; linked via https://doi.org/<doi>.
 #   eprint     (optional)  IACR eprint id (e.g. "2025/1586"); linked via
 #                          https://eprint.iacr.org/<eprint>. Not every note
 #                          has one — omit when no eprint posting exists.
 # ---------------------------------------------------------------------------
+
+- title: "Short-Input Random Oracles (and PRFs) over Abelian Groups: New Generalisations and Better Bounds"
+  eprint: "2026/2940"
+
+- title: "Indistinguishability Lifting for Keyed Oracles, Compressed Ideal Cipher, and More Applications"
+  coauthors: "Yu-Hsuan Huang"
+  eprint: "2026/2324"
+
+- title: "Indistinguishability of Sum of Permutations: A Fourier Analytic Route to Classical and Quantum Security"
+  coauthors: "Chun Guo, Xiaoning Guo and Ashwin Jha"
+  eprint: "2026/2230"
 
 - title: "A Note on Feedback-PRF Mode of KDF from NIST SP 800-108"
   coauthors: "Avijit Dutta, Tetsu Iwata, Ashwin Jha, Kazuhiko Minematsu, Mridul Nandi, Yu Sasaki, Meltem Sönmez Turan and Stefano Tessaro"
