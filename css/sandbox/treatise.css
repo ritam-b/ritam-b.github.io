@@ -13,6 +13,7 @@
     --rub:     #9a4325;
     --rule:    #cfc6b0;
     --frame:   #1d2438;
+    --num:     #6b2a14;   /* entry numbers + venue names: deeper rust */
     --tag-bg:  #f1dfd2;
     --tag-ink: #8a3b20;
     --serif:   'Fontin', 'Palatino Linotype', Palatino, Georgia, serif;
@@ -31,6 +32,7 @@
     --rub:     #d9774f;
     --rule:    #363b4d;
     --frame:   #aeb2c2;
+    --num:     #e8956c;
     --tag-bg:  #33282a;
     --tag-ink: #eba07c;
 }
@@ -200,7 +202,7 @@ header nav a:hover { color: var(--rub); }
     width: 34px;
     text-align: right;
     font-family: var(--serif);
-    color: var(--rub);
+    color: var(--num);
     font-size: 14px;
 }
 
@@ -222,19 +224,21 @@ header nav a:hover { color: var(--rub); }
     font-variant: small-caps;
     letter-spacing: 0.07em;
     font-size: 16px;
-    color: var(--rub);
+    color: var(--num);
 }
 
 .more { text-align: center; font-style: italic; font-size: 17px; color: var(--ink2); margin: 18px 0 0; }
 
-/* Link "ribbons": borderless pale tags with swallowtail ends, each set at a
-   slightly different tilt so a row of them looks hand-placed. */
+/* Link "stamps": borderless pale tags with a postage-stamp scalloped edge,
+   each set at a slightly different tilt so a row looks hand-placed. The
+   mask punches a grid of small holes and then refills everything but the
+   outer ring, leaving holes only around the edge. */
 .doi-link,
 .eprint-link,
 .arxiv-link {
     display: inline-block;
     margin-left: 8px;
-    padding: 2px 13px 3px;
+    padding: 5px 14px 6px;
     font-family: var(--display);
     font-variant: small-caps;
     letter-spacing: 0.12em;
@@ -244,7 +248,11 @@ header nav a:hover { color: var(--rub); }
     background: var(--tag-bg);
     text-decoration: none;
     vertical-align: middle;
-    clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%, 7px 50%);
+    --h: 2px;
+    --stamp: radial-gradient(var(--h) at var(--h) var(--h), #0000 97%, #000) calc(-1 * var(--h)) calc(-1 * var(--h)) / calc(3 * var(--h)) calc(3 * var(--h)) round,
+             linear-gradient(#000 0 0) center / calc(100% - 4 * var(--h)) calc(100% - 4 * var(--h)) no-repeat;
+    -webkit-mask: var(--stamp);
+    mask: var(--stamp);
     transform: rotate(-2deg);
 }
 

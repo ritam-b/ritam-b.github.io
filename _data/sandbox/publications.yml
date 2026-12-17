@@ -25,6 +25,12 @@
   coauthors: "Bishwajit Chakraborty, Wonseok Choi, Avijit Dutta, Jérôme Govinden and Yaobin Shen"
   to_appear: true
 
+- title: "BBB Secure Large-Tweak TBC from Ideal Block Ciphers"
+  venue: "Designs, Codes and Cryptography 95(1)"
+  coauthors: "Arghya Bhattacharjee, Nilanjan Datta, Avijit Dutta, Shibam Ghosh and Sougata Mandal"
+  doi: "10.1007/s10623-026-01978-9"
+  eprint: "2024/2049"
+
 - title: "The Key Control Security of KDF Combiners"
   venue: "SCN '26"
   to_appear: true
@@ -35,12 +41,6 @@
   coauthors: "Jean Paul Degabriele and Chandranan Dhar"
   to_appear: true
   eprint: "2025/383"
-
-- title: "BBB Secure Large-Tweak TBC from Ideal Block Ciphers"
-  venue: "Designs, Codes and Cryptography 95(1)"
-  coauthors: "Arghya Bhattacharjee, Nilanjan Datta, Avijit Dutta, Shibam Ghosh and Sougata Mandal"
-  doi: "10.1007/s10623-026-01978-9"
-  eprint: "2024/2049"
 
 - title: "How to Build a Short-Input Random Oracle from Public Random Permutations"
   venue: "Eurocrypt '26"
