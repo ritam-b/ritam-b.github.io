@@ -9,6 +9,8 @@
 	(function () {
 		var v = new URLSearchParams(location.search).get('variant') || localStorage.getItem('sandbox-variant');
 		if (v && v !== 'current') document.documentElement.setAttribute('data-variant', v);
+		var bt = new URLSearchParams(location.search).get('btn') || localStorage.getItem('sandbox-btn') || 'ribbon';
+		document.documentElement.setAttribute('data-btn', bt);
 	})();
 </script>
 {% else %}
@@ -19,6 +21,15 @@
 		<option value="bookplate">2 · Bookplate</option>
 		<option value="copperplate">3 · Copperplate</option>
 		<option value="almanac">4 · Almanac</option>
+		<option value="copper2">5 · Copperplate + №</option>
+	</select>
+</label>
+<label class="sandbox-variant">Link shape:
+	<select id="sandbox-btn-select">
+		<option value="ribbon">ribbon</option>
+		<option value="ticket">ticket</option>
+		<option value="cartouche">cartouche</option>
+		<option value="notched">notched</option>
 	</select>
 </label>
 <style>
@@ -33,6 +44,12 @@
 			if (sel.value === 'current') root.removeAttribute('data-variant');
 			else root.setAttribute('data-variant', sel.value);
 			localStorage.setItem('sandbox-variant', sel.value);
+		});
+		var bsel = document.getElementById('sandbox-btn-select');
+		bsel.value = root.getAttribute('data-btn');
+		bsel.addEventListener('change', function () {
+			root.setAttribute('data-btn', bsel.value);
+			localStorage.setItem('sandbox-btn', bsel.value);
 		});
 	})();
 </script>

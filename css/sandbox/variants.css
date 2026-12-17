@@ -194,3 +194,83 @@
 :root[data-style="treatise"][data-variant="almanac"] .doi-link:hover,
 :root[data-style="treatise"][data-variant="almanac"] .eprint-link:hover,
 :root[data-style="treatise"][data-variant="almanac"] .arxiv-link:hover { background: none; color: var(--num); text-decoration: underline; }
+
+/* ---------- 5. Copperplate + № numbering + shaped, borderless links ---
+   Palette/ground from Copperplate, numbering from Almanac. Link shape is
+   picked separately via data-btn: ribbon | ticket | cartouche | notched. */
+
+:root[data-style="treatise"][data-variant="copper2"] {
+    --paper: #f8f3e6; --paper2: #f0e9d7;
+    --ink: #1d2438; --ink2: #4a5068; --faint: #858aa0;
+    --rub: #9a4325; --rule: #cfc6b0; --frame: #1d2438;
+}
+:root[data-style="treatise"][data-variant="copper2"][data-theme="dark"] {
+    --paper: #12151f; --paper2: #191d2a;
+    --ink: #e6e1d3; --ink2: #aeb2c2; --faint: #7d8296;
+    --rub: #d9774f; --rule: #363b4d; --frame: #aeb2c2;
+}
+:root[data-style="treatise"][data-variant="copper2"] body {
+    background-image: repeating-linear-gradient(0deg, rgba(29, 36, 56, 0.025) 0 1px, transparent 1px 5px);
+    background-size: auto;
+}
+
+:root[data-style="treatise"][data-variant="copper2"] .works p[data-index]::before {
+    content: "\2116\00a0" attr(data-index);
+    font-size: 14px;
+    top: 4px;
+}
+
+/* Base for every shape: solid fill, no border, staggered tilt. */
+:root[data-style="treatise"][data-variant="copper2"] .doi-link,
+:root[data-style="treatise"][data-variant="copper2"] .eprint-link,
+:root[data-style="treatise"][data-variant="copper2"] .arxiv-link {
+    padding: 2px 13px 3px;
+    margin-left: 8px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+    color: var(--paper);
+    background: var(--rub);
+    opacity: 0.92;
+    transform: rotate(-2deg);
+}
+:root[data-style="treatise"][data-variant="copper2"] .eprint-link { transform: rotate(1.5deg); }
+:root[data-style="treatise"][data-variant="copper2"] .arxiv-link  { transform: rotate(-1deg); }
+:root[data-style="treatise"][data-variant="copper2"] .doi-link:hover,
+:root[data-style="treatise"][data-variant="copper2"] .eprint-link:hover,
+:root[data-style="treatise"][data-variant="copper2"] .arxiv-link:hover { opacity: 1; background: var(--ink); color: var(--paper); }
+
+/* a) Ribbon: swallowtail notches at both ends. */
+:root[data-variant="copper2"][data-btn="ribbon"] :is(.doi-link, .eprint-link, .arxiv-link) {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%, 7px 50%);
+}
+
+/* b) Ticket: concave (scooped) corners. Four full-size corner masks,
+      intersected, so there are no seams between them. */
+:root[data-variant="copper2"][data-btn="ticket"] :is(.doi-link, .eprint-link, .arxiv-link) {
+    --r: 5px;
+    --m: radial-gradient(circle at 0 0, #0000 var(--r), #000 calc(var(--r) + 0.5px)),
+         radial-gradient(circle at 100% 0, #0000 var(--r), #000 calc(var(--r) + 0.5px)),
+         radial-gradient(circle at 0 100%, #0000 var(--r), #000 calc(var(--r) + 0.5px)),
+         radial-gradient(circle at 100% 100%, #0000 var(--r), #000 calc(var(--r) + 0.5px));
+    -webkit-mask: var(--m);
+    -webkit-mask-composite: source-in;
+    mask: var(--m);
+    mask-composite: intersect;
+}
+
+/* c) Cartouche: pointed ends, like an old specimen label. */
+:root[data-variant="copper2"][data-btn="cartouche"] :is(.doi-link, .eprint-link, .arxiv-link) {
+    padding-left: 15px; padding-right: 15px;
+    clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%);
+}
+
+/* d) Notched: semicircle bites out of each side, like a cloakroom ticket. */
+:root[data-variant="copper2"][data-btn="notched"] :is(.doi-link, .eprint-link, .arxiv-link) {
+    --m: radial-gradient(circle at 0 50%, #0000 4.5px, #000 5px),
+         radial-gradient(circle at 100% 50%, #0000 4.5px, #000 5px);
+    -webkit-mask: var(--m);
+    -webkit-mask-composite: source-in;
+    mask: var(--m);
+    mask-composite: intersect;
+}
