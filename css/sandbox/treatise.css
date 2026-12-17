@@ -124,7 +124,7 @@ header nav a:hover { color: var(--rub); }
 }
 
 /* ---- Author plate ---- */
-.plate { float: right; width: 168px; margin: 6px 0 16px 28px; text-align: center; }
+.plate { float: right; width: 230px; margin: 6px 0 16px 30px; text-align: center; }
 
 .plate .frame {
     height: 197px;
@@ -146,14 +146,6 @@ header nav a:hover { color: var(--rub); }
 
 :root[data-theme="dark"] .plate img.portrait { filter: grayscale(0.3) sepia(0.4) brightness(0.82) contrast(1.02); }
 
-.plate figcaption {
-    font-family: var(--display);
-    font-variant: small-caps;
-    letter-spacing: 0.1em;
-    font-size: 13px;
-    color: var(--faint);
-    margin-top: 13px;
-}
 
 /* ---- Prose ---- */
 .blurb p { font-size: 19px; text-align: justify; hyphens: auto; margin: 0 0 17px; }
@@ -304,28 +296,37 @@ footer a:hover { color: var(--rub); }
     gap: 10px;
 }
 
+/* Day/night + look switches: the same stamp-edged tags as the links. */
 .theme-toggle {
+    --h: 2px;
+    --stamp: radial-gradient(var(--h) at var(--h) var(--h), #0000 97%, #000) calc(-1 * var(--h)) calc(-1 * var(--h)) / calc(3 * var(--h)) calc(3 * var(--h)) round,
+             linear-gradient(#000 0 0) center / calc(100% - 4 * var(--h)) calc(100% - 4 * var(--h)) no-repeat;
     display: block;
-    padding: 3px 13px;
+    padding: 6px 15px 7px;
     font-family: var(--display);
     font-variant: small-caps;
     letter-spacing: 0.1em;
     font-size: 13px;
-    color: var(--ink2);
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    border-radius: 3px;
+    line-height: 1.2;
+    color: var(--tag-ink);
+    background: var(--tag-bg);
+    border: 0;
     cursor: pointer;
+    -webkit-mask: var(--stamp);
+    mask: var(--stamp);
+    transform: rotate(-1.5deg);
 }
 
-.theme-toggle:hover { color: var(--rub); border-color: var(--rub); }
+.theme-toggle + .theme-toggle { transform: rotate(1deg); }
+
+.theme-toggle:hover { background: var(--rub); color: var(--paper); }
 
 /* ---- Small screens ---- */
 @media (max-width: 560px) {
     body { font-size: 18px; }
     .works p em { font-size: 19px; }
     .masthead h1 { font-size: 36px; }
-    .plate { float: none; display: block; margin: 0 auto 20px; }
+    .plate { float: none; display: block; width: 240px; margin: 0 auto 20px; }
     .blurb p { font-size: 18px; }
     header nav a { margin: 0 9px; letter-spacing: 0.1em; }
 }
