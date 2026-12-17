@@ -1,0 +1,163 @@
+{% comment %}
+  The one layout. `site.style` (set in _config.yml) picks the DEFAULT style
+  for visitors with JS disabled / on first paint. Both styles' head, footer,
+  and page body (from _includes/themes/<style>/) are rendered on every page;
+  only one is shown at a time via `data-style` on <html>, which the inline
+  script + #style-switch button below flip live (no rebuild, no navigation),
+  remembering the choice in localStorage. See js/pub-abstracts.js for the one
+  script that's genuinely style-agnostic and safe to run once either way.
+{% endcomment %}<!DOCTYPE html>
+<html lang="en" data-style="{{ site.style }}">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="robots" content="noindex, nofollow"> <!-- sandbox-only -->
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+	{% comment %} Both styles' fonts + stylesheets. Each theme stylesheet
+	starts enabled/disabled to match the build-time default (site.style); the
+	inline script just below flips both the stylesheets and the [data-style]
+	attribute to a visitor's remembered choice, before first paint. {% endcomment %}
+	{% include sandbox/themes/classic/head.html %}
+	{% include sandbox/themes/treatise/head.html %}
+
+	<style>
+		/* Only the chrome/body matching the current [data-style] is shown.
+		   This rule is not part of either theme stylesheet, so it stays in
+		   effect regardless of which one is enabled/disabled. */
+		[data-theme-block] { display: none; }
+		:root[data-style="classic"] [data-theme-block="classic"] { display: block; }
+		:root[data-style="treatise"] [data-theme-block="treatise"] { display: block; }
+
+		/* The look/mode toggle row: one shared control, fixed top-left,
+		   regardless of which theme (and which theme's own CSS for
+		   .toggle-row/.theme-toggle) is currently active. */
+		.toggle-row--fixed { position: fixed; top: 14px; left: 14px; z-index: 999; margin: 0; }
+
+		/* On narrow screens both themes' nav sits close enough to the top
+		   edge to collide with the fixed toggle row (worst on treatise,
+		   whose centered nav starts almost immediately below the header).
+		   Reserve clearance above <header> only where that's actually a
+		   problem, rather than pushing content down on every viewport. */
+		@media (max-width: 700px) {
+			header { padding-top: 48px; }
+		}
+	</style>
+	<script>
+		(function () {
+			var root = document.documentElement;
+			var savedStyle = localStorage.getItem('site-style');
+			if (savedStyle === 'classic' || savedStyle === 'treatise') {
+				root.setAttribute('data-style', savedStyle);
+			}
+			var c = document.getElementById('theme-css-classic');
+			var t = document.getElementById('theme-css-treatise');
+			var active = root.getAttribute('data-style');
+			if (c) c.disabled = (active !== 'classic');
+			if (t) t.disabled = (active !== 'treatise');
+
+			{% comment %} Night mode works the same way in both themes now
+			(each stylesheet has its own :root[data-theme="dark"] overrides). {% endcomment %}
+			if (localStorage.getItem('site-theme-mode') === 'dark') {
+				root.setAttribute('data-theme', 'dark');
+			}
+		})();
+	</script>
+
+	<meta name="google-site-verification" content="0fztkvlNfAiD5jqlEyucza5vrVMAk3sTSEPB_tbcl2A">
+
+	{% seo %}
+</head>
+
+<body>
+	<div class="sandbox-banner">Sandbox preview &middot; not the live site &middot; <a href="{{ page.live_url | default: '/' }}">view live page</a></div> <!-- sandbox-only -->
+	<style>.sandbox-banner { position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; padding: 6px 12px; text-align: center; font: 13px/1.4 system-ui, sans-serif; background: #b3261e; color: #fff; } .sandbox-banner a { color: #fff; text-decoration: underline; } body { padding-bottom: 32px; }</style> <!-- sandbox-only -->
+	{% comment %} Shared look/mode controls: one copy, fixed top-left, wired up
+	by the script at the end of body. Each button's appearance still comes
+	from whichever theme stylesheet is currently active (.theme-toggle /
+	.style-switch-btn are styled in both classic.css and treatise.css). {% endcomment %}
+	<div class="toggle-row toggle-row--fixed">
+		<button type="button" class="theme-toggle" id="daynight-toggle" aria-label="Switch between day and night mode">Night</button>
+		<button type="button" class="theme-toggle style-switch-btn" id="style-switch-btn" aria-label="Switch site look">New look</button>
+	</div>
+	<header>
+		{% include sandbox/nav.html %}
+	</header>
+	<main>
+		{% comment %}
+		  A page sets `body:` in its front matter to name its content block
+		  (home / research / contact). Both styles' matching template render,
+		  wrapped so only the active one is visible. Pages with no `body:`
+		  (e.g. blog posts) render the same {{ content }} in both — it's
+		  theme-agnostic markdown, so only the surrounding chrome differs.
+		{% endcomment %}
+		<div class="container" data-theme-block="classic">
+			{% if page.body %}
+				{% assign classic_body = "sandbox/themes/classic/" | append: page.body | append: ".html" %}
+				{% include {{ classic_body }} %}
+			{% else %}
+				{{ content }}
+			{% endif %}
+		</div><!-- /.container -->
+		<div class="container" data-theme-block="treatise">
+			{% if page.body %}
+				{% assign treatise_body = "sandbox/themes/treatise/" | append: page.body | append: ".html" %}
+				{% include {{ treatise_body }} %}
+			{% else %}
+				{{ content }}
+			{% endif %}
+		</div><!-- /.container -->
+	</main>
+
+	<div data-theme-block="classic">
+		{% include sandbox/themes/classic/footer.html %}
+	</div>
+	<div data-theme-block="treatise">
+		{% include sandbox/themes/treatise/footer.html %}
+	</div>
+
+	{% comment %} Wires up the shared toggle-row buttons declared at the top
+	of body: style (classic/treatise) and mode (day/night). {% endcomment %}
+	<script>
+		(function () {
+			var root = document.documentElement;
+			var c = document.getElementById('theme-css-classic');
+			var t = document.getElementById('theme-css-treatise');
+
+			var styleBtn = document.getElementById('style-switch-btn');
+			function styleLabel(style) { return style === 'classic' ? 'New look' : 'Classic look'; }
+			function syncStyle() { styleBtn.textContent = styleLabel(root.getAttribute('data-style')); }
+			syncStyle();
+			styleBtn.addEventListener('click', function () {
+				var next = root.getAttribute('data-style') === 'classic' ? 'treatise' : 'classic';
+				root.setAttribute('data-style', next);
+				if (c) c.disabled = (next !== 'classic');
+				if (t) t.disabled = (next !== 'treatise');
+				localStorage.setItem('site-style', next);
+				syncStyle();
+			});
+
+			var dnBtn = document.getElementById('daynight-toggle');
+			function syncTheme() { dnBtn.textContent = root.getAttribute('data-theme') === 'dark' ? 'Day' : 'Night'; }
+			syncTheme();
+			dnBtn.addEventListener('click', function () {
+				var goingDark = root.getAttribute('data-theme') !== 'dark';
+				if (goingDark) {
+					root.setAttribute('data-theme', 'dark');
+					localStorage.setItem('site-theme-mode', 'dark');
+				} else {
+					root.removeAttribute('data-theme');
+					localStorage.setItem('site-theme-mode', 'light');
+				}
+				syncTheme();
+			});
+		})();
+	</script>
+
+	{% comment %} Hover-to-expand abstracts on the publications list. Style-
+	agnostic and self-contained; no-ops on pages without publication entries. {% endcomment %}
+	<script defer src="/js/sandbox/pub-abstracts.js"></script>
+</body>
+
+</html>
