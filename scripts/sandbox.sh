@@ -104,8 +104,8 @@ reset() {
 }
 
 promote() {
-	# Only the real data/CSS files: sandbox-only extras (trial stylesheets,
-	# trial stylesheets) stay in the sandbox.
+	# Only the real data/CSS files: sandbox-only extras (e.g. trial
+	# stylesheets) stay in the sandbox.
 	for f in "${DATA_FILES[@]}"; do cp "_data/sandbox/$f.yml" "_data/$f.yml"; done
 	for f in "${CSS_FILES[@]}"; do cp "css/sandbox/$f.css" "css/$f.css"; done
 	to_live < js/sandbox/pub-abstracts.js > js/pub-abstracts.js
