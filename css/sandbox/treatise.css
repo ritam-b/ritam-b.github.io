@@ -229,14 +229,16 @@ header nav a:hover { color: var(--rub); }
 
 .more { text-align: center; font-style: italic; font-size: 17px; color: var(--ink2); margin: 18px 0 0; }
 
-/* Link "tickets": borderless pale tags with scooped corners, each set at a
-   slightly different tilt so a row of them looks hand-placed. */
+/* Link "stamps": borderless pale tags with a postage-stamp scalloped edge,
+   each set at a slightly different tilt so a row looks hand-placed. The
+   mask punches a grid of small holes and then refills everything but the
+   outer ring, leaving holes only around the edge. */
 .doi-link,
 .eprint-link,
 .arxiv-link {
     display: inline-block;
     margin-left: 8px;
-    padding: 2px 13px 3px;
+    padding: 5px 14px 6px;
     font-family: var(--display);
     font-variant: small-caps;
     letter-spacing: 0.12em;
@@ -246,15 +248,11 @@ header nav a:hover { color: var(--rub); }
     background: var(--tag-bg);
     text-decoration: none;
     vertical-align: middle;
-    --r: 5px;
-    --corners: radial-gradient(circle at 0 0, #0000 var(--r), #000 calc(var(--r) + 0.5px)),
-               radial-gradient(circle at 100% 0, #0000 var(--r), #000 calc(var(--r) + 0.5px)),
-               radial-gradient(circle at 0 100%, #0000 var(--r), #000 calc(var(--r) + 0.5px)),
-               radial-gradient(circle at 100% 100%, #0000 var(--r), #000 calc(var(--r) + 0.5px));
-    -webkit-mask: var(--corners);
-    -webkit-mask-composite: source-in;
-    mask: var(--corners);
-    mask-composite: intersect;
+    --h: 2px;
+    --stamp: radial-gradient(var(--h) at var(--h) var(--h), #0000 97%, #000) calc(-1 * var(--h)) calc(-1 * var(--h)) / calc(3 * var(--h)) calc(3 * var(--h)) round,
+             linear-gradient(#000 0 0) center / calc(100% - 4 * var(--h)) calc(100% - 4 * var(--h)) no-repeat;
+    -webkit-mask: var(--stamp);
+    mask: var(--stamp);
     transform: rotate(-2deg);
 }
 
