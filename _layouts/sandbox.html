@@ -59,7 +59,13 @@
 
 			{% comment %} Night mode works the same way in both themes now
 			(each stylesheet has its own :root[data-theme="dark"] overrides). {% endcomment %}
-			if (localStorage.getItem('site-theme-mode') === 'dark') {
+			{% comment %} A choice made with the Night/Day button wins; until a
+			visitor makes one, follow their local clock: night from 7 pm to
+			7 am. {% endcomment %}
+			var savedMode = localStorage.getItem('site-theme-mode');
+			var hour = new Date().getHours();
+			var isNight = hour >= 19 || hour < 7;
+			if (savedMode === 'dark' || (savedMode !== 'light' && isNight)) {
 				root.setAttribute('data-theme', 'dark');
 			}
 		})();
@@ -157,7 +163,7 @@
 
 	{% comment %} Hover-to-expand abstracts on the publications list. Style-
 	agnostic and self-contained; no-ops on pages without publication entries. {% endcomment %}
-	<script defer src="/js/sandbox/pub-abstracts.js"></script>
+	<script defer src="/js/sandbox/pub-abstracts.js?v={{ site.time | date: '%s' }}"></script>
 </body>
 
 </html>
