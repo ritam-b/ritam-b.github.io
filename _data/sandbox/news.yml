@@ -5,7 +5,7 @@
 #
 # What goes here: acceptance notifications, preprints posted on ePrint/arXiv,
 # invitations to programme committees / editorial boards, events attended
-# (mention talks and invited talks), job changes and promotions.
+# (mention talks, invited and contributory talks), job changes and promotions.
 #
 # Per entry:
 #   date   (required)  "YYYY-MM" — shown as e.g. "Dec 2026".
@@ -19,7 +19,7 @@
 # --- 2026 -------------------------------------------------------------------
 
 - date: "2026-12"
-  text: 'Attended Asiacrypt ’26.'
+  text: 'Attended <a href="https://asiacrypt.iacr.org/2026/">Asiacrypt ’26</a>.'
 
 - date: "2026-11"
   until: "2026-12"
@@ -41,10 +41,10 @@
   text: 'New preprint on <a href="https://eprint.iacr.org/2026/2230">ePrint</a> and <a href="https://arxiv.org/abs/2609.35421">arXiv</a>: <em>Indistinguishability of Sum of Permutations: A Fourier Analytic Route to Classical and Quantum Security</em>.'
 
 - date: "2026-09"
-  text: 'Attended GAPS.'
+  text: 'Attended <a href="https://gapsworkshop.github.io/gaps2026/">GAPS</a>.'
 
 - date: "2026-09"
-  text: 'Attended SCN ’26 and gave a talk.'
+  text: 'Gave a talk at <a href="https://scn.unisa.it/scn26/">SCN ’26</a> on <a href="https://eprint.iacr.org/2026/1150"><em>The Key Control Security of KDF Combiners</em></a>.'
 
 - date: "2026-06"
   text: 'New preprint on ePrint: <a href="https://eprint.iacr.org/2026/1150"><em>The Key Control Security of KDF Combiners</em></a>.'
@@ -59,16 +59,16 @@
   text: 'Invited to the Eurocrypt ’27 programme committee.'
 
 - date: "2026-05"
-  text: 'Attended Eurocrypt ’26 and gave a talk.'
+  text: 'Gave a talk at <a href="https://eurocrypt.iacr.org/2026/">Eurocrypt ’26</a> on <a href="https://eprint.iacr.org/2026/336"><em>How to Build a Short-Input Random Oracle from Public Random Permutations</em></a>.'
 
 - date: "2026-05"
-  text: 'Gave an invited talk at SKECH.'
+  text: 'Gave a contributory talk at <a href="https://skechworkshop.github.io">SKECH@BiCi</a>.'
 
 - date: "2026-03"
-  text: 'Attended FSE ’26 and gave a talk.'
+  text: 'Gave a talk at <a href="https://fse.iacr.org/2026/">FSE ’26</a> on <a href="https://eprint.iacr.org/2025/2038"><em>Breaking and Fixing Macakey</em></a>.'
 
 - date: "2026-03"
-  text: 'Gave an invited talk at ASK.'
+  text: 'Gave an invited talk at <a href="https://ask2026.github.io">ASK</a>.'
 
 - date: "2026-02"
   text: '<a href="https://eprint.iacr.org/2025/2038"><em>Breaking and Fixing Macakey</em></a> accepted in ToSC.'
@@ -80,7 +80,7 @@
   text: 'New preprint on ePrint: <a href="https://eprint.iacr.org/2026/336"><em>How to Build a Short-Input Random Oracle from Public Random Permutations</em></a>.'
 
 - date: "2026-02"
-  text: 'Gave an invited talk at a Dagstuhl Seminar.'
+  text: 'Gave a contributory talk at <a href="https://www.dagstuhl.de/26061">Dagstuhl Seminar 26061</a> (Symmetric Cryptography).'
 
 - date: "2026-01"
   text: '<em>How to Build a Short-Input Random Oracle from Public Random Permutations</em> accepted at Eurocrypt ’26.'
