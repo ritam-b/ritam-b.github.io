@@ -27,7 +27,7 @@
 
 - date: "2026-11"
   until: "2026-12"
-  text: 'Attended <a href="https://crsind.in/?p=883">CWS ’26</a> in Kolkata, India.'
+  text: 'Attended <a href="https://crypto-winter-school.github.io/cws26/">CWS ’26</a> in Kolkata, India.'
 
 - date: "2026-11"
   paper: "Symmetry Meets Security: Tweakable Involution Ciphers"
