@@ -1,0 +1,11 @@
+{% comment %}
+  Renders the newest items from _data/news.yml as a dated list. Shared by
+  both styles; each style's CSS decides the look. Optional: limit=N.
+      {% include sandbox/content/news.html limit=5 %}
+{% endcomment %}
+{% assign _limit = include.limit | default: 5 %}
+<ul class="news">
+	{% for item in site.data.sandbox.news limit: _limit %}
+	<li><span class="news-date">{{ item.date | append: "-01" | date: "%b %Y" }}</span> <span class="news-text">{{ item.text }}</span></li>
+	{% endfor %}
+</ul>

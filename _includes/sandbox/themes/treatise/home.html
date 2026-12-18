@@ -18,6 +18,11 @@
 		{% include sandbox/content/bio.html %}
 	</div>
 
+	{% if site.data.sandbox.news %}
+	<div class="divider"><span>Recent News</span></div>
+	{% include sandbox/content/news.html limit=5 %}
+	{% endif %}
+
 	<div class="divider"><span>Index of Works</span></div>
 
 	<div class="works">

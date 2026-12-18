@@ -3,4 +3,9 @@
 	<h1>{{ page.title }}</h1>
 	<img src="{{ site.data.sandbox.profile.portrait }}" alt="{{ site.data.sandbox.profile.portrait_alt }}" class="profile-photo">
 	{% include sandbox/content/bio.html %}
+
+	{% if site.data.sandbox.news %}
+	<h2 class="news-heading">Recent News</h2>
+	{% include sandbox/content/news.html limit=5 %}
+	{% endif %}
 </div><!-- /.blurb -->

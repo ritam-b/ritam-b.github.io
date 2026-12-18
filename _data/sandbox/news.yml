@@ -1,0 +1,31 @@
+# ---------------------------------------------------------------------------
+# News — short dated items for the home page ("Recent News").
+# Newest first; the home page shows the first five.
+#
+# Per entry:
+#   date  (required)  "YYYY-MM" — shown as e.g. "Dec 2026".
+#   text  (required)  One sentence. May contain HTML links; wrap the whole
+#                     value in single quotes so the double quotes in links
+#                     don't need escaping.
+# ---------------------------------------------------------------------------
+
+- date: "2026-12"
+  text: '<em>BBB Secure Large-Tweak TBC from Ideal Block Ciphers</em> is out in <a href="https://doi.org/10.1007/s10623-026-01978-9">Designs, Codes and Cryptography</a>.'
+
+- date: "2026-11"
+  text: 'New preprint: <a href="https://eprint.iacr.org/2026/2940"><em>Short-Input Random Oracles (and PRFs) over Abelian Groups: New Generalisations and Better Bounds</em></a>.'
+
+- date: "2026-10"
+  text: 'New preprint with Yu-Hsuan Huang: <a href="https://eprint.iacr.org/2026/2324"><em>Indistinguishability Lifting for Keyed Oracles, Compressed Ideal Cipher, and More Applications</em></a>.'
+
+- date: "2026-09"
+  text: 'New preprint with Chun Guo, Xiaoning Guo and Ashwin Jha: <a href="https://eprint.iacr.org/2026/2230"><em>Indistinguishability of Sum of Permutations: A Fourier Analytic Route to Classical and Quantum Security</em></a>.'
+
+- date: "2026-06"
+  text: '<a href="https://eprint.iacr.org/2026/1150"><em>The Key Control Security of KDF Combiners</em></a>, to appear at SCN ’26, is now on ePrint.'
+
+- date: "2026-05"
+  text: '<em>How to Build a Short-Input Random Oracle from Public Random Permutations</em> appears in the <a href="https://doi.org/10.1007/978-3-032-25333-0_14">Eurocrypt ’26 proceedings</a>.'
+
+- date: "2026-03"
+  text: '<em>Breaking and Fixing Macakey</em> is published in <a href="https://doi.org/10.46586/tosc.v2026.i1.76-94">ToSC 2026(1)</a>.'

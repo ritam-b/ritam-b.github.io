@@ -128,6 +128,23 @@ footer {
 .style-switch-btn:hover,
 .theme-toggle:hover { background: #b3549b; color: #fff; }
 
+/* Recent news on the home page: a plain dated list. */
+.news-heading { clear: both; }
+
+ul.news {
+    list-style: none;
+    padding: 0;
+    font-family: 'Fontin', 'Arial', 'Sans-Serif';
+}
+
+ul.news li { margin: 0 0 0.6em; }
+
+ul.news .news-date {
+    font-variant: small-caps;
+    font-weight: bold;
+    margin-right: 0.4em;
+}
+
 ul.posts {
     margin: 20px auto 40px;
     font-size: 1.5em;
