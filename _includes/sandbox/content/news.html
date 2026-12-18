@@ -1,11 +1,21 @@
 {% comment %}
-  Renders the newest items from _data/news.yml as a dated list. Shared by
-  both styles; each style's CSS decides the look. Optional: limit=N.
-      {% include sandbox/content/news.html limit=5 %}
+  Renders _data/news.yml as a dated list: the newest `show` items (default
+  8), then a "show more" disclosure holding the rest of the newest item's
+  year. Older years are kept in the data but not shown. Shared by both
+  styles; each style's CSS decides the look.
+      {% include sandbox/content/news.html show=8 %}
 {% endcomment %}
-{% assign _limit = include.limit | default: 5 %}
+{% assign _show = include.show | default: 8 %}
+{% assign _news = site.data.sandbox.news %}
+{% assign _year = _news[0].date | slice: 0, 4 %}
+{% capture _rest %}{% for item in _news offset: _show %}{% assign _y = item.date | slice: 0, 4 %}{% if _y == _year %}{% include sandbox/content/news_item.html item=item %}{% endif %}{% endfor %}{% endcapture %}
 <ul class="news">
-	{% for item in site.data.sandbox.news limit: _limit %}
-	<li><span class="news-date">{{ item.date | append: "-01" | date: "%b %Y" }}</span> <span class="news-text">{{ item.text }}</span></li>
-	{% endfor %}
+	{% for item in _news limit: _show %}{% include sandbox/content/news_item.html item=item %}{% endfor %}
 </ul>
+{% assign _rest_clean = _rest | strip %}
+{% if _rest_clean != "" %}
+<details class="news-more">
+	<summary><span class="news-more-closed">More from {{ _year }}</span><span class="news-more-open">Show less</span></summary>
+	<ul class="news">{{ _rest }}</ul>
+</details>
+{% endif %}

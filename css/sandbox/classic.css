@@ -139,6 +139,20 @@ ul.news {
 
 ul.news li { margin: 0 0 0.6em; }
 
+.news-more summary {
+    list-style: none;
+    cursor: pointer;
+    font-family: 'Fontin', 'Arial', 'Sans-Serif';
+    font-size: 1.2em;
+    color: #b3549b;
+    margin: 0 0 0.6em;
+}
+.news-more summary::-webkit-details-marker { display: none; }
+.news-more .news-more-open,
+.news-more[open] .news-more-closed { display: none; }
+.news-more[open] .news-more-open { display: inline; }
+:root[data-theme="dark"] .news-more summary { color: #dd8fc7; }
+
 ul.news .news-date {
     font-variant: small-caps;
     font-weight: bold;
