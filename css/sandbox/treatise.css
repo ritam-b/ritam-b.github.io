@@ -163,7 +163,7 @@ header nav a:hover { color: var(--rub); }
 .blurb a:hover { border-bottom-color: var(--rub); }
 
 /* ---- Section divider ---- */
-.divider { display: flex; align-items: center; gap: 16px; margin: 38px 0 22px; }
+.divider { clear: both; display: flex; align-items: center; gap: 16px; margin: 38px 0 22px; }
 .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
 
 .divider span {
@@ -174,6 +174,65 @@ header nav a:hover { color: var(--rub); }
     color: var(--ink);
     white-space: nowrap;
 }
+
+/* ---- Recent news: dates hang in the margin, like the № numbers ---- */
+.news {
+    clear: both;
+    list-style: none;
+    margin: 0 0 6px;
+    padding: 0;
+}
+
+.news li {
+    position: relative;
+    padding-left: 118px;
+    margin: 0 0 12px;
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--ink2);
+}
+
+.news .news-date {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 108px;
+    white-space: nowrap;
+    font-family: var(--display);
+    font-variant: small-caps;
+    letter-spacing: 0.06em;
+    font-size: 14px;
+    color: var(--num);
+}
+
+.news em { color: var(--ink); }
+
+/* "More from <year>" — a stamp tag like the link tags; flips to "Show less". */
+.news-more summary {
+    --h: 2px;
+    --stamp: radial-gradient(var(--h) at var(--h) var(--h), #0000 97%, #000) calc(-1 * var(--h)) calc(-1 * var(--h)) / calc(3 * var(--h)) calc(3 * var(--h)) round,
+             linear-gradient(#000 0 0) center / calc(100% - 4 * var(--h)) calc(100% - 4 * var(--h)) no-repeat;
+    display: inline-block;
+    list-style: none;
+    margin: 2px 0 16px 118px;
+    padding: 5px 14px 6px;
+    font-family: var(--display);
+    font-variant: small-caps;
+    letter-spacing: 0.12em;
+    font-size: 13px;
+    line-height: 1.2;
+    color: var(--tag-ink);
+    background: var(--tag-bg);
+    cursor: pointer;
+    -webkit-mask: var(--stamp);
+    mask: var(--stamp);
+    transform: rotate(-1deg);
+}
+.news-more summary::-webkit-details-marker { display: none; }
+.news-more summary:hover { background: var(--rub); color: var(--paper); }
+.news-more .news-more-open,
+.news-more[open] .news-more-closed { display: none; }
+.news-more[open] .news-more-open { display: inline; }
 
 /* ---- Index of works ---- */
 /* Plain entries (no panels) with a hanging "№ n" in the margin. */
@@ -328,5 +387,8 @@ footer a:hover { color: var(--rub); }
     .masthead h1 { font-size: 36px; }
     .plate { float: none; display: block; width: 240px; margin: 0 auto 20px; }
     .blurb p { font-size: 18px; }
+    .news li { padding-left: 0; font-size: 16px; }
+    .news .news-date { position: static; display: block; width: auto; }
+    .news-more summary { margin-left: 0; }
     header nav a { margin: 0 9px; letter-spacing: 0.1em; }
 }

@@ -30,7 +30,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-DATA_FILES=(publications preprints profile abstracts)
+DATA_FILES=(publications preprints profile abstracts news)
 CSS_FILES=(classic treatise)
 
 # live -> sandbox rewrites
@@ -89,7 +89,7 @@ sandbox_layout() {
 
 reset() {
 	mkdir -p _data/sandbox css/sandbox js/sandbox
-	for f in "${DATA_FILES[@]}"; do cp "_data/$f.yml" "_data/sandbox/$f.yml"; done
+	for f in "${DATA_FILES[@]}"; do [ -e "_data/$f.yml" ] && cp "_data/$f.yml" "_data/sandbox/$f.yml"; done
 	for f in "${CSS_FILES[@]}"; do cp "css/$f.css" "css/sandbox/$f.css"; done
 	to_sandbox < js/pub-abstracts.js > js/sandbox/pub-abstracts.js
 
@@ -106,7 +106,7 @@ reset() {
 promote() {
 	# Only the real data/CSS files: sandbox-only extras (e.g. trial
 	# stylesheets) stay in the sandbox.
-	for f in "${DATA_FILES[@]}"; do cp "_data/sandbox/$f.yml" "_data/$f.yml"; done
+	for f in "${DATA_FILES[@]}"; do [ -e "_data/sandbox/$f.yml" ] && cp "_data/sandbox/$f.yml" "_data/$f.yml"; done
 	for f in "${CSS_FILES[@]}"; do cp "css/sandbox/$f.css" "css/$f.css"; done
 	to_live < js/sandbox/pub-abstracts.js > js/pub-abstracts.js
 

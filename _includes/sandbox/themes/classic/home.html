@@ -3,4 +3,17 @@
 	<h1>{{ page.title }}</h1>
 	<img src="{{ site.data.sandbox.profile.portrait }}" alt="{{ site.data.sandbox.profile.portrait_alt }}" class="profile-photo">
 	{% include sandbox/content/bio.html %}
+
+	{% if site.data.sandbox.news %}
+	<h2 class="news-heading">Recent News</h2>
+	{% include sandbox/content/news.html show=8 %}
+	{% endif %}
+
+	<h2 class="news-heading">Recent Publications</h2>
+	{% for pub in site.data.sandbox.publications limit:5 %}{% include sandbox/content/pub.html item=pub %}{% endfor %}
+
+	<h2>Recent Notes and Preprints</h2>
+	{% for note in site.data.sandbox.preprints limit:3 %}{% include sandbox/content/preprint.html item=note %}{% endfor %}
+
+	<p><a href="/sandbox/research/">All publications and preprints &rarr;</a></p>
 </div><!-- /.blurb -->

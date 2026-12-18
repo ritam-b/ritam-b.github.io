@@ -18,10 +18,23 @@
 		{% include sandbox/content/bio.html %}
 	</div>
 
-	<div class="divider"><span>Index of Works</span></div>
+	{% if site.data.sandbox.news %}
+	<div class="divider"><span>Recent News</span></div>
+	{% include sandbox/content/news.html show=8 %}
+	{% endif %}
+
+	<div class="divider"><span>Recent Publications</span></div>
 
 	<div class="works">
-		{% for pub in site.data.sandbox.publications limit:3 %}{% include sandbox/content/pub.html item=pub %}{% endfor %}
+		{% assign total = site.data.sandbox.publications.size %}
+		{% for pub in site.data.sandbox.publications limit:5 %}{% assign num = total | minus: forloop.index0 %}{% include sandbox/content/pub.html item=pub index=num %}{% endfor %}
+	</div>
+
+	<div class="divider"><span>Recent Notes &amp; Preprints</span></div>
+
+	<div class="works">
+		{% assign ptotal = site.data.sandbox.preprints.size %}
+		{% for note in site.data.sandbox.preprints limit:3 %}{% assign pnum = ptotal | minus: forloop.index0 %}{% include sandbox/content/preprint.html item=note index=pnum %}{% endfor %}
 	</div>
 
 	<p class="more"><a href="/sandbox/research/">… the complete index of all works &rarr;</a></p>

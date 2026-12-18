@@ -1,0 +1,99 @@
+# ---------------------------------------------------------------------------
+# News — short dated items for the home page ("Recent News").
+# Newest first. The home page shows the newest eight; a "show more" button
+# reveals the rest of that year's items. Older years stay here as a record.
+#
+# What goes here: acceptance notifications, preprints posted on ePrint/arXiv,
+# invitations to programme committees / editorial boards, events attended
+# (mention talks, invited and contributory talks), job changes and promotions.
+#
+# Per entry:
+#   date   (required)  "YYYY-MM" — shown as e.g. "Dec 2026".
+#   until  (optional)  "YYYY-MM" end month for events spanning months —
+#                      shown as e.g. "Nov–Dec 2026".
+#   paper  (optional)  For acceptance notifications: the work's exact title
+#                      in publications.yml. Its DOI, once added there, shows
+#                      as a DOI tag after the text — nothing to update here.
+#   doi    (optional)  A DOI to show as a tag directly (overrides `paper`).
+#   text   (required)  One sentence. May contain HTML links; wrap the whole
+#                      value in single quotes so the double quotes in links
+#                      need no escaping.
+# ---------------------------------------------------------------------------
+
+# --- 2026 -------------------------------------------------------------------
+
+- date: "2026-12"
+  text: 'Attended <a href="https://asiacrypt.iacr.org/2026/">Asiacrypt ’26</a> in Hong Kong, China.'
+
+- date: "2026-11"
+  until: "2026-12"
+  text: 'Attended the Crypto Winter School ’26 in Kolkata, India.'
+
+- date: "2026-11"
+  paper: "Symmetry Meets Security: Tweakable Involution Ciphers"
+  text: '<em>Symmetry Meets Security: Tweakable Involution Ciphers</em> accepted at AsiaCCS ’27.'
+
+- date: "2026-11"
+  text: 'New preprint on ePrint: <a href="https://eprint.iacr.org/2026/2940"><em>Short-Input Random Oracles (and PRFs) over Abelian Groups: New Generalisations and Better Bounds</em></a>.'
+
+- date: "2026-10"
+  paper: "BBB Secure Large-Tweak TBC from Ideal Block Ciphers"
+  text: '<a href="https://eprint.iacr.org/2024/2049"><em>BBB Secure Large-Tweak TBC from Ideal Block Ciphers</em></a> accepted in Designs, Codes and Cryptography.'
+
+- date: "2026-10"
+  text: 'New preprint on <a href="https://eprint.iacr.org/2026/2324">ePrint</a> and <a href="https://arxiv.org/abs/2610.04674">arXiv</a>: <em>Indistinguishability Lifting for Keyed Oracles, Compressed Ideal Cipher, and More Applications</em>.'
+
+- date: "2026-09"
+  text: 'New preprint on <a href="https://eprint.iacr.org/2026/2230">ePrint</a> and <a href="https://arxiv.org/abs/2609.35421">arXiv</a>: <em>Indistinguishability of Sum of Permutations: A Fourier Analytic Route to Classical and Quantum Security</em>.'
+
+- date: "2026-09"
+  text: 'Attended <a href="https://gapsworkshop.github.io/gaps2026/">GAPS ’26</a> in Vienna, Austria.'
+
+- date: "2026-09"
+  text: 'Presented <a href="https://eprint.iacr.org/2026/1150"><em>The Key Control Security of KDF Combiners</em></a> at <a href="https://scn.unisa.it/scn26/">SCN ’26</a> in Amalfi, Italy.'
+
+- date: "2026-06"
+  text: 'New preprint on ePrint: <a href="https://eprint.iacr.org/2026/1150"><em>The Key Control Security of KDF Combiners</em></a>.'
+
+- date: "2026-05"
+  paper: "The Key Control Security of KDF Combiners"
+  text: '<a href="https://eprint.iacr.org/2026/1150"><em>The Key Control Security of KDF Combiners</em></a> accepted at SCN ’26.'
+
+- date: "2026-05"
+  paper: "Pencil: A Domain-Extended Committing BBB PRF for Strengthening GCM"
+  text: '<a href="https://eprint.iacr.org/2025/383"><em>Pencil: A Domain-Extended Committing BBB PRF for Strengthening GCM</em></a> accepted at Crypto ’26.'
+
+- date: "2026-05"
+  text: 'Invited to the Eurocrypt ’27 programme committee.'
+
+- date: "2026-05"
+  text: 'Presented <a href="https://eprint.iacr.org/2026/336"><em>How to Build a Short-Input Random Oracle from Public Random Permutations</em></a> at <a href="https://eurocrypt.iacr.org/2026/">Eurocrypt ’26</a> in Rome, Italy.'
+
+- date: "2026-05"
+  text: 'Gave a contributory talk at <a href="https://skechworkshop.github.io">SKECH@BiCi ’26</a> in Bertinoro, Italy.'
+
+- date: "2026-03"
+  text: 'Presented <a href="https://eprint.iacr.org/2025/2038"><em>Breaking and Fixing Macakey</em></a> at <a href="https://fse.iacr.org/2026/">FSE ’26</a> in Singapore.'
+
+- date: "2026-03"
+  text: 'Gave an invited talk at <a href="https://ask2026.github.io">ASK ’26</a> in Singapore.'
+
+- date: "2026-02"
+  paper: "Breaking and Fixing Macakey"
+  text: '<a href="https://eprint.iacr.org/2025/2038"><em>Breaking and Fixing Macakey</em></a> accepted in ToSC.'
+
+- date: "2026-02"
+  text: 'Invited to join the editorial board of ToSC.'
+
+- date: "2026-02"
+  text: 'New preprint on ePrint: <a href="https://eprint.iacr.org/2026/336"><em>How to Build a Short-Input Random Oracle from Public Random Permutations</em></a>.'
+
+- date: "2026-02"
+  text: 'Gave a contributory talk at <a href="https://www.dagstuhl.de/26061">Dagstuhl Seminar 26061</a> (Symmetric Cryptography) in Wadern, Germany.'
+
+- date: "2026-01"
+  paper: "How to Build a Short-Input Random Oracle from Public Random Permutations"
+  text: '<a href="https://eprint.iacr.org/2026/336"><em>How to Build a Short-Input Random Oracle from Public Random Permutations</em></a> accepted at Eurocrypt ’26.'
+
+- date: "2026-01"
+  text: 'Invited to the Asiacrypt ’26 programme committee.'
