@@ -40,8 +40,8 @@ to_sandbox() {
 		-e 's/include (content|themes)\//include sandbox\/\1\//g' \
 		-e 's/include nav\.html/include sandbox\/nav.html/g' \
 		-e 's#"themes/#"sandbox/themes/#g' \
-		-e 's#"/css/(classic|treatise)\.css"#"/css/sandbox/\1.css"#g' \
-		-e 's#"/js/pub-abstracts\.js"#"/js/sandbox/pub-abstracts.js"#g' \
+		-e 's#"/css/(classic|treatise)\.css#"/css/sandbox/\1.css#g' \
+		-e 's#"/js/pub-abstracts\.js#"/js/sandbox/pub-abstracts.js#g' \
 		-e 's#href="/"#href="/sandbox/"#g' \
 		-e 's#href="/(research|contact)/"#href="/sandbox/\1/"#g'
 }
@@ -54,8 +54,8 @@ to_live() {
 		-e 's/include sandbox\/(content|themes)\//include \1\//g' \
 		-e 's/include sandbox\/nav\.html/include nav.html/g' \
 		-e 's#"sandbox/themes/#"themes/#g' \
-		-e 's#"/css/sandbox/(classic|treatise)\.css"#"/css/\1.css"#g' \
-		-e 's#"/js/sandbox/pub-abstracts\.js"#"/js/pub-abstracts.js"#g' \
+		-e 's#"/css/sandbox/(classic|treatise)\.css#"/css/\1.css#g' \
+		-e 's#"/js/sandbox/pub-abstracts\.js#"/js/pub-abstracts.js#g' \
 		-e 's#href="/sandbox/"#href="/"#g' \
 		-e 's#href="/sandbox/(research|contact)/"#href="/\1/"#g'
 }
