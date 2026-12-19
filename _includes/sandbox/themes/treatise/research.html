@@ -6,10 +6,14 @@
 		</svg>
 		<h1>{{ page.title }}</h1>
 		<div class="drule"></div>
-		<p class="subtitle">{{ site.data.sandbox.profile.research_subtitle }}</p>
 	</div>
 
 	{% include sandbox/content/research_intro.html %}
+
+	{% if site.data.sandbox.research_areas %}
+	<div class="divider"><span>Research Areas</span></div>
+	{% include sandbox/content/research_areas.html %}
+	{% endif %}
 
 	<div class="divider"><span>Publications</span></div>
 

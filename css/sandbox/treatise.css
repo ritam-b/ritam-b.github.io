@@ -107,22 +107,6 @@ header nav a:hover { color: var(--rub); }
     height: 4px;
 }
 
-.subtitle {
-    font-family: var(--display);
-    font-variant: small-caps;
-    letter-spacing: 0.12em;
-    font-size: 18px;
-    color: var(--rub);
-    margin: 0 0 6px;
-}
-
-.imprint {
-    font-style: italic;
-    font-size: 16px;
-    color: var(--ink2);
-    margin: 0;
-}
-
 /* ---- Author plate ---- */
 .plate { float: right; width: 230px; margin: 6px 0 16px 30px; text-align: center; }
 
@@ -173,6 +157,25 @@ header nav a:hover { color: var(--rub); }
     font-size: 17px;
     color: var(--ink);
     white-space: nowrap;
+}
+
+/* ---- Research areas: small-caps heads with a short indented gloss ---- */
+.areas { margin: 0 0 8px; }
+
+.areas dt {
+    font-family: var(--display);
+    font-variant: small-caps;
+    letter-spacing: 0.08em;
+    font-size: 19px;
+    color: var(--num);
+    margin: 0 0 2px;
+}
+
+.areas dd {
+    margin: 0 0 18px 22px;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--ink2);
 }
 
 /* ---- Recent news: dates hang in the margin, like the № numbers ---- */
