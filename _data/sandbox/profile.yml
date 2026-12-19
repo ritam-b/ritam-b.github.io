@@ -2,14 +2,8 @@
 # Profile — small structured content strings shared across visual styles.
 # The bio prose itself lives in _includes/content/bio.html (it contains links,
 # which read badly in YAML). Everything here is plain text a style may or may
-# not choose to display: e.g. the "classic" style ignores the decorative
-# subtitle/imprint, while "treatise" renders them on its masthead.
+# not choose to display.
 # ---------------------------------------------------------------------------
-
-# Decorative taglines used by styles that have a masthead.
-home_subtitle:     "Symmetric-Key &amp; Post-Quantum Cryptography"
-home_imprint:      "Cryptography Research Center &middot; Technology Innovation Institute &middot; Abu Dhabi"
-research_subtitle: "Provable Security of Symmetric-Key Cryptography"
 
 # Portrait shown on the home page.
 portrait:         "/images/photo-for-website.jpg"
