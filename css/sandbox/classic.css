@@ -128,6 +128,23 @@ footer {
 .style-switch-btn:hover,
 .theme-toggle:hover { background: #b3549b; color: #fff; }
 
+/* Research areas on the research page. */
+dl.areas {
+    font-family: 'Fontin', 'Arial', 'Sans-Serif';
+    color: #333;
+}
+dl.areas dt {
+    font-size: 1.3em;
+    font-weight: bold;
+    font-variant: small-caps;
+}
+dl.areas dd {
+    font-size: 1.2em;
+    line-height: 1.35em;
+    margin: 0.2em 0 1em 1.2em;
+}
+:root[data-theme="dark"] dl.areas { color: #ccc; }
+
 /* Recent news on the home page: a plain dated list. */
 .news-heading { clear: both; }
 

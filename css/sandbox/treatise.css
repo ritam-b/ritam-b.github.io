@@ -159,6 +159,25 @@ header nav a:hover { color: var(--rub); }
     white-space: nowrap;
 }
 
+/* ---- Research areas: small-caps heads with a short indented gloss ---- */
+.areas { margin: 0 0 8px; }
+
+.areas dt {
+    font-family: var(--display);
+    font-variant: small-caps;
+    letter-spacing: 0.08em;
+    font-size: 19px;
+    color: var(--num);
+    margin: 0 0 2px;
+}
+
+.areas dd {
+    margin: 0 0 18px 22px;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--ink2);
+}
+
 /* ---- Recent news: dates hang in the margin, like the № numbers ---- */
 .news {
     clear: both;

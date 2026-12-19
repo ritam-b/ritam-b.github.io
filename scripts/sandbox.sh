@@ -30,7 +30,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-DATA_FILES=(publications preprints profile abstracts news)
+DATA_FILES=(publications preprints profile abstracts news research_areas)
 CSS_FILES=(classic treatise)
 
 # live -> sandbox rewrites

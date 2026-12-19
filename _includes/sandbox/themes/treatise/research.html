@@ -10,6 +10,11 @@
 
 	{% include sandbox/content/research_intro.html %}
 
+	{% if site.data.sandbox.research_areas %}
+	<div class="divider"><span>Research Areas</span></div>
+	{% include sandbox/content/research_areas.html %}
+	{% endif %}
+
 	<div class="divider"><span>Publications</span></div>
 
 	<div class="works">

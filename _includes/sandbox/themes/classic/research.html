@@ -3,6 +3,11 @@
 	<h1>{{ page.title }}</h1>
 	{% include sandbox/content/research_intro.html %}
 
+	{% if site.data.sandbox.research_areas %}
+	<h2>Research Areas</h2>
+	{% include sandbox/content/research_areas.html %}
+	{% endif %}
+
 	<h2>Publications</h2>
 	{% for pub in site.data.sandbox.publications %}{% include sandbox/content/pub.html item=pub %}{% endfor %}
 
