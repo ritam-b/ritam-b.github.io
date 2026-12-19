@@ -4,15 +4,15 @@
 #
 # Per entry:
 #   title  (required)  Short name of the area.
-#   text   (required)  One or two sentences. May contain HTML; wrap the whole
+#   text   (required)  One or two complete sentences, in the first person. May contain HTML; wrap the whole
 #                      value in single quotes.
 # ---------------------------------------------------------------------------
 
 - title: "Provable Security of Symmetric-Key Modes"
-  text: 'Security proofs, often beyond the birthday bound, for authenticated encryption, MACs, PRFs and tweakable block ciphers, and for the structures they are built from (Feistel, Lai–Massey and substitution–permutation networks), including indifferentiability from ideal primitives.'
+  text: 'I prove the security of symmetric-key modes such as authenticated encryption, MACs, PRFs and tweakable block ciphers, often beyond the birthday bound. I am also interested in the structures they are built from, such as Feistel, Lai–Massey and substitution–permutation networks, and in their indifferentiability from ideal primitives.'
 
 - title: "Post-Quantum Symmetric Cryptography"
-  text: 'How symmetric constructions fare against adversaries that can make quantum superposition queries: attacks based on quantum period finding, quantum-secure modes, and proof frameworks such as the compressed oracle that carry classical counting techniques over to the quantum setting.'
+  text: 'I am interested in how symmetric constructions hold up against adversaries that can make quantum superposition queries, from attacks based on quantum period finding to the design of quantum-secure modes. I like exploring proof frameworks such as the compressed oracle, which let classical counting techniques carry over to the quantum setting.'
 
 - title: "Commitment and Key Derivation"
-  text: 'Security goals beyond confidentiality and authenticity, such as key and context commitment for MACs and AEAD, and the key-control security of key-derivation functions, including those standardised in NIST SP 800-108.'
+  text: 'I study security goals beyond confidentiality and authenticity, such as key and context commitment for MACs and AEAD. I have also worked on the key-control security of key-derivation functions, including those standardised in <span style="white-space: nowrap">NIST SP 800-108</span>.'
