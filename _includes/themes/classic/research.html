@@ -3,6 +3,11 @@
 	<h1>{{ page.title }}</h1>
 	{% include content/research_intro.html %}
 
+	{% if site.data.research_areas %}
+	<h2>Research Areas</h2>
+	{% include content/research_areas.html %}
+	{% endif %}
+
 	<h2>Publications</h2>
 	{% for pub in site.data.publications %}{% include content/pub.html item=pub %}{% endfor %}
 

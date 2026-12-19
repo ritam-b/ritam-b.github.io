@@ -1,0 +1,10 @@
+{% comment %}
+  Research areas from _data/research_areas.yml, as a definition list.
+  Shared by both styles; each style's CSS decides the look.
+{% endcomment %}
+<dl class="areas">
+	{% for area in site.data.research_areas %}
+	<dt>{{ area.title }}</dt>
+	<dd>{{ area.text }}</dd>
+	{% endfor %}
+</dl>

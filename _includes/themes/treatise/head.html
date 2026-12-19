@@ -8,4 +8,4 @@ are ever active at once. {% endcomment %}
 <link rel="stylesheet"
 	href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
 <link rel="stylesheet" type="text/css" href="/css/fonts/stylesheet.css">
-<link rel="stylesheet" type="text/css" id="theme-css-treatise" href="/css/treatise.css"{% unless site.style == "treatise" %} disabled{% endunless %}>
+<link rel="stylesheet" type="text/css" id="theme-css-treatise" href="/css/treatise.css?v={{ site.time | date: '%s' }}"{% unless site.style == "treatise" %} disabled{% endunless %}>

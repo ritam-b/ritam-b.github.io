@@ -1,0 +1,9 @@
+{% comment %}
+  One news item; see news.html. Dates: "Dec 2026", or "Nov–Dec 2026" with
+  `until`. A `doi`, or the DOI of the publication named by `paper` (looked
+  up in publications.yml), is appended as a DOI tag.
+{% endcomment %}
+{% assign _d = include.item.date | append: "-01" %}
+{% assign _doi = include.item.doi %}
+{% if include.item.paper and _doi == nil %}{% assign _pub = site.data.publications | where: "title", include.item.paper | first %}{% assign _doi = _pub.doi %}{% endif %}
+<li><span class="news-date">{% if include.item.until %}{% assign _u = include.item.until | append: "-01" %}{{ _d | date: "%b" }}–{{ _u | date: "%b %Y" }}{% else %}{{ _d | date: "%b %Y" }}{% endif %}</span> <span class="news-text">{{ include.item.text }}{% if _doi %} <a class="doi-link" href="https://doi.org/{{ _doi }}" target="_blank" rel="noopener noreferrer">DOI</a>{% endif %}</span></li>

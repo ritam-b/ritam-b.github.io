@@ -33,13 +33,13 @@
 
 - title: "The Key Control Security of KDF Combiners"
   venue: "SCN '26"
-  to_appear: true
+  doi: "10.1007/978-3-032-36264-3_25"
   eprint: "2026/1150"
 
 - title: "Pencil: A Domain-Extended Committing BBB PRF for Strengthening GCM"
   venue: "Crypto '26"
   coauthors: "Jean Paul Degabriele and Chandranan Dhar"
-  to_appear: true
+  doi: "10.1007/978-3-032-35412-9_8"
   eprint: "2025/383"
 
 - title: "How to Build a Short-Input Random Oracle from Public Random Permutations"

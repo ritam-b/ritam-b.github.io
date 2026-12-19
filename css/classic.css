@@ -128,6 +128,54 @@ footer {
 .style-switch-btn:hover,
 .theme-toggle:hover { background: #b3549b; color: #fff; }
 
+/* Research areas on the research page. */
+dl.areas {
+    font-family: 'Fontin', 'Arial', 'Sans-Serif';
+    color: #333;
+}
+dl.areas dt {
+    font-size: 1.3em;
+    font-weight: bold;
+    font-variant: small-caps;
+}
+dl.areas dd {
+    font-size: 1.2em;
+    line-height: 1.35em;
+    margin: 0.2em 0 1em 1.2em;
+}
+:root[data-theme="dark"] dl.areas { color: #ccc; }
+
+/* Recent news on the home page: a plain dated list. */
+.news-heading { clear: both; }
+
+ul.news {
+    list-style: none;
+    padding: 0;
+    font-family: 'Fontin', 'Arial', 'Sans-Serif';
+}
+
+ul.news li { margin: 0 0 0.6em; }
+
+.news-more summary {
+    list-style: none;
+    cursor: pointer;
+    font-family: 'Fontin', 'Arial', 'Sans-Serif';
+    font-size: 1.2em;
+    color: #b3549b;
+    margin: 0 0 0.6em;
+}
+.news-more summary::-webkit-details-marker { display: none; }
+.news-more .news-more-open,
+.news-more[open] .news-more-closed { display: none; }
+.news-more[open] .news-more-open { display: inline; }
+:root[data-theme="dark"] .news-more summary { color: #dd8fc7; }
+
+ul.news .news-date {
+    font-variant: small-caps;
+    font-weight: bold;
+    margin-right: 0.4em;
+}
+
 ul.posts {
     margin: 20px auto 40px;
     font-size: 1.5em;
