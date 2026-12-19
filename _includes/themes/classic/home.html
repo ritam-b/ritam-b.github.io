@@ -3,4 +3,17 @@
 	<h1>{{ page.title }}</h1>
 	<img src="{{ site.data.profile.portrait }}" alt="{{ site.data.profile.portrait_alt }}" class="profile-photo">
 	{% include content/bio.html %}
+
+	{% if site.data.news %}
+	<h2 class="news-heading">Recent News</h2>
+	{% include content/news.html show=8 %}
+	{% endif %}
+
+	<h2 class="news-heading">Recent Publications</h2>
+	{% for pub in site.data.publications limit:5 %}{% include content/pub.html item=pub %}{% endfor %}
+
+	<h2>Recent Notes and Preprints</h2>
+	{% for note in site.data.preprints limit:3 %}{% include content/preprint.html item=note %}{% endfor %}
+
+	<p><a href="/research/">All publications and preprints &rarr;</a></p>
 </div><!-- /.blurb -->
